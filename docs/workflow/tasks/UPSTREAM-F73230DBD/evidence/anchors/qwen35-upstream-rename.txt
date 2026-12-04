@@ -1,0 +1,5 @@
+id: qwen35-upstream-rename
+decision: upstream
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/qwen35/q36ref.cu:437 (ggml_type_name)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/qwen35/q36ref.cu:437 (gguf_type_name)
+reason: Единственная строка qwen35 изменилась upstream-рефакторингом; q36ref.cu candidate == upstream.

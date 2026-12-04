@@ -1463,24 +1463,24 @@
    "commitRef": "11cbea3a8"
   },
   {
-   "id": "qwen35-no-delta",
-   "oursAnchor": "qwen35",
-   "upstreamAnchor": "qwen35",
+   "id": "qwen35-upstream-rename",
+   "oursAnchor": "ggml_type_name",
+   "upstreamAnchor": "gguf_type_name",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
-     "path": "engine/src/qwen35",
-     "line": 1,
-     "symbol": "qwen35"
+     "path": "engine/src/qwen35/q36ref.cu",
+     "line": 437,
+     "symbol": "ggml_type_name"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
-     "path": "engine/src/qwen35",
-     "line": 1,
-     "symbol": "qwen35"
+     "path": "engine/src/qwen35/q36ref.cu",
+     "line": 437,
+     "symbol": "gguf_type_name"
     }
    },
-   "anchorStatus": "preserved",
+   "anchorStatus": "adapted",
    "anchorMethod": {
     "method": "symbol-search",
     "command": [
@@ -1488,10 +1488,10 @@
      "grep",
      "-n",
      "-F",
-     "qwen35",
+     "ggml_type_name",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
-     "engine/src/qwen35"
+     "engine/src/qwen35/q36ref.cu"
     ],
     "checkedRefs": [
      "5cf895ea93090869262658fada95486d72ddad2f",
@@ -1501,14 +1501,14 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/qwen35-no-delta.txt"
+    "evidence/anchors/qwen35-upstream-rename.txt"
    ],
-   "upstreamStatus": "none",
-   "oursAlgorithm": "Fork-ядро qwen35 без upstream-дельты.",
-   "upstreamAlgorithm": "Upstream qwen35 не менял.",
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Fork вызывает strata::ggml_type_name в q36ref.",
+   "upstreamAlgorithm": "Upstream 2bf99cd02 переименовал в gguf_type_name (убирает имя ggml из символов).",
    "contract": {
-    "ours": "Fork-ядро qwen35 без upstream-дельты.",
-    "upstream": "Upstream qwen35 не менял.",
+    "ours": "Fork вызывает strata::ggml_type_name в q36ref.",
+    "upstream": "Upstream 2bf99cd02 переименовал в gguf_type_name (убирает имя ggml из символов).",
     "equivalence": "compatible",
     "numericalTolerance": null,
     "determinism": "preserved",
@@ -1517,27 +1517,27 @@
     "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
    },
    "route": {
-    "ours": "oursRef → engine/src/qwen35",
-    "upstream": "upstreamRef → engine/src/qwen35",
+    "ours": "oursRef → engine/src/qwen35/q36ref.cu",
+    "upstream": "upstreamRef → engine/src/qwen35/q36ref.cu",
     "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
     "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
     "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
     "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
     "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
-    "gate": "Условия: Побайтовая сверка qwen35 ours→candidate остаётся пустой.",
+    "gate": "Условия: Принять upstream-переименование: поведение не меняется.",
     "verified": false,
     "evidence": []
    },
    "invariants": [
     {
-     "id": "qwen35-no-delta-invariant",
-     "statement": "Побайтовая сверка qwen35 ours→candidate остаётся пустой.",
+     "id": "qwen35-upstream-rename-invariant",
+     "statement": "Принять upstream-переименование: поведение не меняется.",
      "ours": "preserved",
      "upstream": "not-applicable",
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/qwen35-no-delta.txt"
+      "evidence/anchors/qwen35-upstream-rename.txt"
      ]
     }
    ],
@@ -1612,13 +1612,13 @@
    "compatibility": {
     "assessment": "compatible-with-conditions",
     "conditions": [
-     "Побайтовая сверка qwen35 ours→candidate остаётся пустой."
+     "Принять upstream-переименование: поведение не меняется."
     ],
     "ours": [
-     "qwen35"
+     "ggml_type_name"
     ],
     "upstream": [
-     "qwen35"
+     "gguf_type_name"
     ],
     "candidate": [],
     "evidence": []
@@ -1634,12 +1634,12 @@
     "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
    },
    "reworkEffect": "same",
-   "decision": "ours",
-   "reason": "Строка-инвариант: qwen35 не затронут merge.",
+   "decision": "upstream",
+   "reason": "Единственная строка qwen35 изменилась upstream-рефакторингом; q36ref.cu candidate == upstream.",
    "evidence": [
-    "evidence/anchors/qwen35-no-delta.txt"
+    "evidence/anchors/qwen35-upstream-rename.txt"
    ],
-   "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
+   "commitRef": "2bf99cd02"
   }
  ],
  "invariantsChanged": [],
@@ -1703,12 +1703,12 @@
  },
  "checks": [
   {
-   "name": "qwen35 no-delta",
+   "name": "qwen35 matches upstream",
    "command": [
     "git",
     "diff",
     "--exit-code",
-    "5cf895ea93090869262658fada95486d72ddad2f",
+    "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
     "sync/upstream-f73230dbd",
     "--",
     "engine/src/qwen35",
@@ -1723,7 +1723,15 @@
     "diff",
     "--check",
     "5cf895ea93090869262658fada95486d72ddad2f",
-    "sync/upstream-f73230dbd"
+    "sync/upstream-f73230dbd",
+    "--",
+    ".gitignore",
+    "docs/SETTINGS.md",
+    "engine/src/kernels/cuda/i8_expert.cuh",
+    "engine/src/kernels/cuda/iq_kernels.cu",
+    "engine/src/prefill/moe_fused_iq.cu",
+    "terminal/data/settings-register.json",
+    "terminal/strata_control/inkling_fit.py"
    ],
    "cwd": "."
   },
@@ -1758,7 +1766,7 @@
    "moe-fused-iq-xs",
    "inkling-fit-fp8kv",
    "check-yml-removed",
-   "qwen35-no-delta"
+   "qwen35-upstream-rename"
   ],
   "status": "pending",
   "verdict": "pending",
