@@ -1,0 +1,5 @@
+id: i8-expert-q4opt
+decision: ours
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/i8_expert.cuh:63 (i8_d_type t == 23)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/i8_expert.cuh:66 (STRATA_Q4_OPT)
+reason: Гибрид: upstream Q4_OPT-ветка плюс наши типы 20 (gu) и 23 (down) в обеих ветках.

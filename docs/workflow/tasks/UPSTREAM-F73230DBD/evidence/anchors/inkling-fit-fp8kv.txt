@@ -1,0 +1,5 @@
+id: inkling-fit-fp8kv
+decision: upstream
+ours: 5cf895ea93090869262658fada95486d72ddad2f terminal/strata_control/inkling_fit.py:896 (resident_parallel(table))
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 terminal/strata_control/inkling_fit.py:898 (fp8_kv=fp8_kv)
+reason: Однострочная дельта upstream; форк-строка была старой копией без нового аргумента.

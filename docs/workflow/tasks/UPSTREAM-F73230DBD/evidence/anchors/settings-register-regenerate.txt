@@ -1,0 +1,5 @@
+id: settings-register-regenerate
+decision: upstream
+ours: 5cf895ea93090869262658fada95486d72ddad2f terminal/data/settings-register.json:1 (settings-register.json)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 terminal/data/settings-register.json:1 (settings-register.json)
+reason: Генератор записал 1805 настроек из живого дерева; ручное слияние 373 блоков не имеет смысла.

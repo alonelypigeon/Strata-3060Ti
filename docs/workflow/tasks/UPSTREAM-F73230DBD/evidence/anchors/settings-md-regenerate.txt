@@ -1,0 +1,5 @@
+id: settings-md-regenerate
+decision: upstream
+ours: 5cf895ea93090869262658fada95486d72ddad2f docs/SETTINGS.md:281 (STRATA_Q36_FDEC)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 docs/SETTINGS.md:173 (STRATA_INK_MAX_PREFILL_CHUNK)
+reason: Генерируемый файл; источник истины — генератор. После --docs 1805 настроек, расхождение с upstream снято.

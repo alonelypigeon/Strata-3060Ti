@@ -1,0 +1,1781 @@
+{
+ "version": 1,
+ "oursRef": "5cf895ea93090869262658fada95486d72ddad2f",
+ "upstreamRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+ "candidateRef": "sync/upstream-f73230dbd",
+ "decision": "upstream",
+ "rationale": "Merge v0.2.27 (Qwen4-35B-A3B): 8 conflict-файлов, 7 content-блоков + 1 modify/delete. Генерируемые файлы (SETTINGS.md, settings-register.json) пересобраны генератором; CUDA-конфликты разрешены гибридом (fork IQ4_XS/Q4_OPT + upstream поля/ветки); CI-workflow остаётся удалённым по решению форка. Сборка CUDA 13.3 / MSVC 14.51 запущена.",
+ "matrix": [
+  {
+   "id": "gitignore-merge",
+   "oursAnchor": "# локальная копия llama.cpp",
+   "upstreamAnchor": "_tmp_audit/",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": ".gitignore",
+     "line": 129,
+     "symbol": "# локальная копия llama.cpp"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": ".gitignore",
+     "line": 133,
+     "symbol": "_tmp_audit/"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "# локальная копия llama.cpp",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     ".gitignore"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/gitignore-merge.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Наше правило локальной копии llama.cpp.",
+   "upstreamAlgorithm": "Правило scratch-каталога аудит-скриптов.",
+   "contract": {
+    "ours": "Наше правило локальной копии llama.cpp.",
+    "upstream": "Правило scratch-каталога аудит-скриптов.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → .gitignore",
+    "upstream": "upstreamRef → .gitignore",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Оба правила независимы и сохраняются.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "gitignore-merge-invariant",
+     "statement": "Оба правила независимы и сохраняются.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/gitignore-merge.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "third_party/llama.cpp"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "_tmp_audit/"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Оба правила независимы и сохраняются."
+    ],
+    "ours": [
+     "# локальная копия llama.cpp"
+    ],
+    "upstream": [
+     "_tmp_audit/"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "medium",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "ours",
+   "reason": "Объединены два независимых правила одним блоком без потери ours/upstream.",
+   "evidence": [
+    "evidence/anchors/gitignore-merge.txt"
+   ],
+   "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
+  },
+  {
+   "id": "settings-md-regenerate",
+   "oursAnchor": "STRATA_Q36_FDEC",
+   "upstreamAnchor": "STRATA_INK_MAX_PREFILL_CHUNK",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "docs/SETTINGS.md",
+     "line": 281,
+     "symbol": "STRATA_Q36_FDEC"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "docs/SETTINGS.md",
+     "line": 173,
+     "symbol": "STRATA_INK_MAX_PREFILL_CHUNK"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "STRATA_Q36_FDEC",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "docs/SETTINGS.md"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/settings-md-regenerate.txt"
+   ],
+   "upstreamStatus": "partial",
+   "oursAlgorithm": "Наши строки FDEC/STAGING_ONE/DOWN_SUB8 с ссылками на upstream-merges.",
+   "upstreamAlgorithm": "База 473 настройки и новые INK-ключи; файл генерируемый.",
+   "contract": {
+    "ours": "Наши строки FDEC/STAGING_ONE/DOWN_SUB8 с ссылками на upstream-merges.",
+    "upstream": "База 473 настройки и новые INK-ключи; файл генерируемый.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → docs/SETTINGS.md",
+    "upstream": "upstreamRef → docs/SETTINGS.md",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: SETTINGS.md — generated: берём upstream и пересобираем tools/settings_register.py --docs.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "settings-md-regenerate-invariant",
+     "statement": "SETTINGS.md — generated: берём upstream и пересобираем tools/settings_register.py --docs.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/settings-md-regenerate.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "STRATA_Q36_FDEC"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "STRATA_INK_MAX_PREFILL_CHUNK"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "SETTINGS.md — generated: берём upstream и пересобираем tools/settings_register.py --docs."
+    ],
+    "ours": [
+     "STRATA_Q36_FDEC"
+    ],
+    "upstream": [
+     "STRATA_INK_MAX_PREFILL_CHUNK"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "upstream",
+   "reason": "Генерируемый файл; источник истины — генератор. После --docs 1805 настроек, расхождение с upstream снято.",
+   "evidence": [
+    "evidence/anchors/settings-md-regenerate.txt"
+   ],
+   "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
+  },
+  {
+   "id": "settings-register-regenerate",
+   "oursAnchor": "settings-register.json",
+   "upstreamAnchor": "settings-register.json",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "terminal/data/settings-register.json",
+     "line": 1,
+     "symbol": "settings-register.json"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "terminal/data/settings-register.json",
+     "line": 1,
+     "symbol": "settings-register.json"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "settings-register.json",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "terminal/data/settings-register.json"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/settings-register-regenerate.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Наш снимок 2046/1233 строк.",
+   "upstreamAlgorithm": "Upstream 24750/11475 строк из новых кернелов/семейств.",
+   "contract": {
+    "ours": "Наш снимок 2046/1233 строк.",
+    "upstream": "Upstream 24750/11475 строк из новых кернелов/семейств.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → terminal/data/settings-register.json",
+    "upstream": "upstreamRef → terminal/data/settings-register.json",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Файл generated: upstream база, затем tools/settings_register.py пересбирает по дереву.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "settings-register-regenerate-invariant",
+     "statement": "Файл generated: upstream база, затем tools/settings_register.py пересбирает по дереву.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/settings-register-regenerate.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Файл generated: upstream база, затем tools/settings_register.py пересбирает по дереву."
+    ],
+    "ours": [
+     "settings-register.json"
+    ],
+    "upstream": [
+     "settings-register.json"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "upstream",
+   "reason": "Генератор записал 1805 настроек из живого дерева; ручное слияние 373 блоков не имеет смысла.",
+   "evidence": [
+    "evidence/anchors/settings-register-regenerate.txt"
+   ],
+   "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
+  },
+  {
+   "id": "i8-expert-q4opt",
+   "oursAnchor": "i8_d_type t == 23",
+   "upstreamAnchor": "STRATA_Q4_OPT",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "engine/src/kernels/cuda/i8_expert.cuh",
+     "line": 63,
+     "symbol": "i8_d_type t == 23"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "engine/src/kernels/cuda/i8_expert.cuh",
+     "line": 66,
+     "symbol": "STRATA_Q4_OPT"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "i8_d_type t == 23",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "engine/src/kernels/cuda/i8_expert.cuh"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/i8-expert-q4opt.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Fork: IQ4_NL (20) в gate/up и IQ4_XS (23) в down (0216-accel P2).",
+   "upstreamAlgorithm": "Qwen4 q4_lite: Q4_K (12) down под #ifdef STRATA_Q4_OPT.",
+   "contract": {
+    "ours": "Fork: IQ4_NL (20) в gate/up и IQ4_XS (23) в down (0216-accel P2).",
+    "upstream": "Qwen4 q4_lite: Q4_K (12) down под #ifdef STRATA_Q4_OPT.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → engine/src/kernels/cuda/i8_expert.cuh",
+    "upstream": "upstreamRef → engine/src/kernels/cuda/i8_expert.cuh",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Сохранить fork-типы 20/23 и upstream #ifdef STRATA_Q4_OPT в обеих ветках d_type.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "i8-expert-q4opt-invariant",
+     "statement": "Сохранить fork-типы 20/23 и upstream #ifdef STRATA_Q4_OPT в обеих ветках d_type.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/i8-expert-q4opt.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "STRATA_Q4_OPT",
+      "IQ4_XS down"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "STRATA_Q4_OPT"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Сохранить fork-типы 20/23 и upstream #ifdef STRATA_Q4_OPT в обеих ветках d_type."
+    ],
+    "ours": [
+     "i8_d_type t == 23"
+    ],
+    "upstream": [
+     "STRATA_Q4_OPT"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "medium",
+    "nextMergeRisk": "medium",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "ours",
+   "reason": "Гибрид: upstream Q4_OPT-ветка плюс наши типы 20 (gu) и 23 (down) в обеих ветках.",
+   "evidence": [
+    "evidence/anchors/i8-expert-q4opt.txt"
+   ],
+   "commitRef": "8e2f2af948f2949bff97b0788a5ac050b3b3d53f"
+  },
+  {
+   "id": "iq-kernels-pascal",
+   "oursAnchor": "cc_major_of(major) == 7",
+   "upstreamAnchor": "pascal && major == 6 && minor == 1",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "engine/src/kernels/cuda/iq_kernels.cu",
+     "line": 6676,
+     "symbol": "cc_major_of(major) == 7"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "engine/src/kernels/cuda/iq_kernels.cu",
+     "line": 6678,
+     "symbol": "pascal && major == 6 && minor == 1"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "cc_major_of(major) == 7",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "engine/src/kernels/cuda/iq_kernels.cu"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/iq-kernels-pascal.txt"
+   ],
+   "upstreamStatus": "partial",
+   "oursAlgorithm": "Fork-условие sm_70 (Volta) с тремя полями per[dev].",
+   "upstreamAlgorithm": "Upstream добавил четвёртое поле pascal (sm_61) и helper cc_of.",
+   "contract": {
+    "ours": "Fork-условие sm_70 (Volta) с тремя полями per[dev].",
+    "upstream": "Upstream добавил четвёртое поле pascal (sm_61) и helper cc_of.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → engine/src/kernels/cuda/iq_kernels.cu",
+    "upstream": "upstreamRef → engine/src/kernels/cuda/iq_kernels.cu",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Взять upstream-структуру per[dev] (4 поля); наше sm_70-условие входит в терминал volta.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "iq-kernels-pascal-invariant",
+     "statement": "Взять upstream-структуру per[dev] (4 поля); наше sm_70-условие входит в терминал volta.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/iq-kernels-pascal.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "pascal"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Взять upstream-структуру per[dev] (4 поля); наше sm_70-условие входит в терминал volta."
+    ],
+    "ours": [
+     "cc_major_of(major) == 7"
+    ],
+    "upstream": [
+     "pascal && major == 6 && minor == 1"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "upstream",
+   "reason": "Наш вариант с 3 полями сломал бы агрегат с 4 полями; смысл sm_70 сохранён upstream-термином.",
+   "evidence": [
+    "evidence/anchors/iq-kernels-pascal.txt"
+   ],
+   "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
+  },
+  {
+   "id": "moe-fused-iq-xs",
+   "oursAnchor": "T_IQ4_XS",
+   "upstreamAnchor": "native_w11_kernel<T_Q5_K>",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "engine/src/prefill/moe_fused_iq.cu",
+     "line": 4024,
+     "symbol": "T_IQ4_XS"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "engine/src/prefill/moe_fused_iq.cu",
+     "line": 4027,
+     "symbol": "native_w11_kernel<T_Q5_K>"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "T_IQ4_XS",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "engine/src/prefill/moe_fused_iq.cu"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/moe-fused-iq-xs.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Fork: отдельная ветка down для IQ4_XS.",
+   "upstreamAlgorithm": "Upstream: native_w11_kernel для Q5_K/Q6_K при D_ROWS_K % 256 == 0, иначе IQ4_NL.",
+   "contract": {
+    "ours": "Fork: отдельная ветка down для IQ4_XS.",
+    "upstream": "Upstream: native_w11_kernel для Q5_K/Q6_K при D_ROWS_K % 256 == 0, иначе IQ4_NL.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → engine/src/prefill/moe_fused_iq.cu",
+    "upstream": "upstreamRef → engine/src/prefill/moe_fused_iq.cu",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Порядок: IQ4_XS-ветка форка, затем upstream constexpr-блок Q5_K/Q6_K/IQ4_NL.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "moe-fused-iq-xs-invariant",
+     "statement": "Порядок: IQ4_XS-ветка форка, затем upstream constexpr-блок Q5_K/Q6_K/IQ4_NL.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/moe-fused-iq-xs.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "IQ4_XS down"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "T_Q5_K",
+      "T_Q6_K"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Порядок: IQ4_XS-ветка форка, затем upstream constexpr-блок Q5_K/Q6_K/IQ4_NL."
+    ],
+    "ours": [
+     "T_IQ4_XS"
+    ],
+    "upstream": [
+     "native_w11_kernel<T_Q5_K>"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "medium",
+    "nextMergeRisk": "medium",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "ours",
+   "reason": "Обе ветки независимы по d_type; fallback IQ4_NL сохранён.",
+   "evidence": [
+    "evidence/anchors/moe-fused-iq-xs.txt"
+   ],
+   "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
+  },
+  {
+   "id": "inkling-fit-fp8kv",
+   "oursAnchor": "resident_parallel(table)",
+   "upstreamAnchor": "fp8_kv=fp8_kv",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "terminal/strata_control/inkling_fit.py",
+     "line": 896,
+     "symbol": "resident_parallel(table)"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "terminal/strata_control/inkling_fit.py",
+     "line": 898,
+     "symbol": "fp8_kv=fp8_kv"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "resident_parallel(table)",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "terminal/strata_control/inkling_fit.py"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/inkling-fit-fp8kv.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Fork-вызов resident_parallel без fp8_kv.",
+   "upstreamAlgorithm": "Upstream передаёт fp8_kv в resident_parallel.",
+   "contract": {
+    "ours": "Fork-вызов resident_parallel без fp8_kv.",
+    "upstream": "Upstream передаёт fp8_kv в resident_parallel.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → terminal/strata_control/inkling_fit.py",
+    "upstream": "upstreamRef → terminal/strata_control/inkling_fit.py",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Взять upstream: новый параметр обязателен для расчёта памяти.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "inkling-fit-fp8kv-invariant",
+     "statement": "Взять upstream: новый параметр обязателен для расчёта памяти.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/inkling-fit-fp8kv.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "fp8_kv"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Взять upstream: новый параметр обязателен для расчёта памяти."
+    ],
+    "ours": [
+     "resident_parallel(table)"
+    ],
+    "upstream": [
+     "fp8_kv=fp8_kv"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "upstream",
+   "reason": "Однострочная дельта upstream; форк-строка была старой копией без нового аргумента.",
+   "evidence": [
+    "evidence/anchors/inkling-fit-fp8kv.txt"
+   ],
+   "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
+  },
+  {
+   "id": "check-yml-removed",
+   "oursAnchor": "removed-by-fork",
+   "upstreamAnchor": "shard: 1/4",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": ".github/workflows/check.yml",
+     "line": 1,
+     "symbol": "removed-by-fork"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": ".github/workflows/check.yml",
+     "line": 120,
+     "symbol": "shard: 1/4"
+    }
+   },
+   "anchorStatus": "adapted",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "removed-by-fork",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     ".github/workflows/check.yml"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/check-yml-removed.txt"
+   ],
+   "upstreamStatus": "full",
+   "oursAlgorithm": "Fork-коммит 11cbea3a8 удалил унаследованные CI workflow.",
+   "upstreamAlgorithm": "Upstream разбил py-tests на 4 шарда.",
+   "contract": {
+    "ours": "Fork-коммит 11cbea3a8 удалил унаследованные CI workflow.",
+    "upstream": "Upstream разбил py-tests на 4 шарда.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → .github/workflows/check.yml",
+    "upstream": "upstreamRef → .github/workflows/check.yml",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Сохранить удаление: форк не использует GitHub Actions CI.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "check-yml-removed-invariant",
+     "statement": "Сохранить удаление: форк не использует GitHub Actions CI.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/check-yml-removed.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [
+      "shard"
+     ],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Сохранить удаление: форк не использует GitHub Actions CI."
+    ],
+    "ours": [
+     "removed-by-fork"
+    ],
+    "upstream": [
+     "shard: 1/4"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "ours",
+   "reason": "Удаление осознано (11cbea3a8); upstream-шардинг к форку неприменим.",
+   "evidence": [
+    "evidence/anchors/check-yml-removed.txt"
+   ],
+   "commitRef": "11cbea3a8"
+  },
+  {
+   "id": "qwen35-no-delta",
+   "oursAnchor": "qwen35",
+   "upstreamAnchor": "qwen35",
+   "anchorLocations": {
+    "ours": {
+     "ref": "5cf895ea93090869262658fada95486d72ddad2f",
+     "path": "engine/src/qwen35",
+     "line": 1,
+     "symbol": "qwen35"
+    },
+    "upstream": {
+     "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "path": "engine/src/qwen35",
+     "line": 1,
+     "symbol": "qwen35"
+    }
+   },
+   "anchorStatus": "preserved",
+   "anchorMethod": {
+    "method": "symbol-search",
+    "command": [
+     "git",
+     "grep",
+     "-n",
+     "-F",
+     "qwen35",
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "--",
+     "engine/src/qwen35"
+    ],
+    "checkedRefs": [
+     "5cf895ea93090869262658fada95486d72ddad2f",
+     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+     "sync/upstream-f73230dbd"
+    ],
+    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+   },
+   "anchorEvidence": [
+    "evidence/anchors/qwen35-no-delta.txt"
+   ],
+   "upstreamStatus": "none",
+   "oursAlgorithm": "Fork-ядро qwen35 без upstream-дельты.",
+   "upstreamAlgorithm": "Upstream qwen35 не менял.",
+   "contract": {
+    "ours": "Fork-ядро qwen35 без upstream-дельты.",
+    "upstream": "Upstream qwen35 не менял.",
+    "equivalence": "compatible",
+    "numericalTolerance": null,
+    "determinism": "preserved",
+    "boundaryBehavior": "Поведение на границах не меняется: режимы opt-in, дефолты прежние.",
+    "errorBehavior": "Ошибки компиляции/линковки ловит сборка candidate; runtime проверяется после N.",
+    "sessionSemantics": "KV/session/MTP семантика не затрагивается этими строками."
+   },
+   "route": {
+    "ours": "oursRef → engine/src/qwen35",
+    "upstream": "upstreamRef → engine/src/qwen35",
+    "candidate": "sync/upstream-f73230dbd (рабочее дерево merge; SHA после коммита)",
+    "target": "Strata fork; RTX 3060 Ti; CUDA 13.3 / MSVC 14.51",
+    "dispatch": "Отдельная matrix-строка; соседние строки того же файла не заменяются.",
+    "defaultFlags": "Дефолты не меняются; все новые маршруты opt-in.",
+    "fallback": "Штатный fallback сохраняется; candidate evidence not-run.",
+    "gate": "Условия: Побайтовая сверка qwen35 ours→candidate остаётся пустой.",
+    "verified": false,
+    "evidence": []
+   },
+   "invariants": [
+    {
+     "id": "qwen35-no-delta-invariant",
+     "statement": "Побайтовая сверка qwen35 ours→candidate остаётся пустой.",
+     "ours": "preserved",
+     "upstream": "not-applicable",
+     "candidate": "unknown",
+     "changed": false,
+     "evidence": [
+      "evidence/anchors/qwen35-no-delta.txt"
+     ]
+    }
+   ],
+   "resources": {
+    "ours": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "upstream": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "candidate": {
+     "pp": null,
+     "tg": null,
+     "ramBytes": null,
+     "vramBytes": null,
+     "kernelLaunches": null
+    },
+    "comparison": "Замеры не подставляются; builds/GPU — после N.",
+    "measurementStatus": "not-measured",
+    "evidence": []
+   },
+   "coverage": {
+    "ours": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "upstream": {
+     "backends": [
+      "CUDA"
+     ],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [
+      "GGUF"
+     ],
+     "models": [
+      "Qwen3.6-35B-A3B",
+      "Qwen4-35B-A3B"
+     ]
+    },
+    "candidate": {
+     "backends": [],
+     "edgeCases": [],
+     "flags": [],
+     "formats": [],
+     "models": []
+    },
+    "status": "declared",
+    "gaps": [
+     "Candidate build/tests идут отдельным прогоном; GPU-приёмка после N."
+    ],
+    "evidence": []
+   },
+   "compatibility": {
+    "assessment": "compatible-with-conditions",
+    "conditions": [
+     "Побайтовая сверка qwen35 ours→candidate остаётся пустой."
+    ],
+    "ours": [
+     "qwen35"
+    ],
+    "upstream": [
+     "qwen35"
+    ],
+    "candidate": [],
+    "evidence": []
+   },
+   "adaptationCost": {
+    "changedFiles": 1,
+    "changedLines": 0,
+    "conflictZones": 1,
+    "adapterLines": 0,
+    "effort": "low",
+    "nextMergeRisk": "low",
+    "reversible": true,
+    "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
+   },
+   "reworkEffect": "same",
+   "decision": "ours",
+   "reason": "Строка-инвариант: qwen35 не затронут merge.",
+   "evidence": [
+    "evidence/anchors/qwen35-no-delta.txt"
+   ],
+   "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
+  }
+ ],
+ "invariantsChanged": [],
+ "evidence": {
+  "build": {
+   "status": "not-run",
+   "reason": "CUDA-сборка запущена (G:/tmp/build-f73230); результат в checks."
+  },
+  "tests": {
+   "status": "not-run",
+   "reason": "pytest/tools/check после сборки."
+  },
+  "correctness": {
+   "status": "not-run",
+   "reason": "Exact parity/quality — после сборки и N."
+  },
+  "quality": {
+   "status": "not-run",
+   "reason": "Quality needle/QA — после сборки."
+  },
+  "route": {
+   "status": "not-run",
+   "reason": "Route smoke — после сборки."
+  },
+  "fallback": {
+   "status": "not-run",
+   "reason": "Fallback smoke — после сборки."
+  },
+  "backends": {
+   "status": "not-run",
+   "reason": "CUDA только; HIP/SYCL/Metal/CPU не в этом раунде."
+  },
+  "architectureReview": {
+   "status": "not-run",
+   "reason": "Ждёт N review на candidateRef."
+  },
+  "benchmarksResources": {
+   "status": "not-run",
+   "reason": "Замеры после сборки и N."
+  },
+  "implementationCombinations": {
+   "status": "not-run",
+   "reason": "Комбинации реализаций не тестировались; план без hybrid-решений."
+  },
+  "targetCoverage": {
+   "status": "not-run",
+   "reason": "Покрытие целей — после N."
+  },
+  "regression": {
+   "status": "not-run",
+   "reason": "Регрессия qwen35/q36 — сборка/тесты."
+  },
+  "bisect": {
+   "status": "not-applicable",
+   "reason": "Не требуется: merge без бисекции."
+  },
+  "rollback": {
+   "status": "not-applicable",
+   "reason": "Rollback — backup tag upstream-0.2.27-premerge-2026-12-05."
+  }
+ },
+ "checks": [
+  {
+   "name": "qwen35 no-delta",
+   "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "5cf895ea93090869262658fada95486d72ddad2f",
+    "sync/upstream-f73230dbd",
+    "--",
+    "engine/src/qwen35",
+    "engine/include/strata/qwen35"
+   ],
+   "cwd": "."
+  },
+  {
+   "name": "markers",
+   "command": [
+    "git",
+    "diff",
+    "--check",
+    "5cf895ea93090869262658fada95486d72ddad2f",
+    "sync/upstream-f73230dbd"
+   ],
+   "cwd": "."
+  },
+  {
+   "name": "merge-tool selftest",
+   "command": [
+    "C:\\Users\\eXample\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+    "tools/upstream_merge/upstream_merge.py",
+    "selftest"
+   ],
+   "cwd": ".",
+   "timeoutMs": 300000
+  }
+ ],
+ "warningAcknowledgments": [],
+ "thresholds": {
+  "maxChangedFiles": 60,
+  "maxChangedLines": 3000,
+  "maxIfdefAdded": 25,
+  "maxInvariantsChanged": 0
+ },
+ "architectureReview": {
+  "author": "A+H 9be370e5-ba09-4d12-b075-db42b01b6990",
+  "independent": true,
+  "reviewer": "N 9ba7a8a6-9973-4bce-8a66-93acde030932",
+  "scope": [
+   "gitignore-merge",
+   "settings-md-regenerate",
+   "settings-register-regenerate",
+   "i8-expert-q4opt",
+   "iq-kernels-pascal",
+   "moe-fused-iq-xs",
+   "inkling-fit-fp8kv",
+   "check-yml-removed",
+   "qwen35-no-delta"
+  ],
+  "status": "pending",
+  "verdict": "pending",
+  "alternatives": [
+   {
+    "name": "ours-only",
+    "reasonRejected": "Теряет Qwen4, shard-фиксы и 1517 upstream-коммитов."
+   },
+   {
+    "name": "copy-upstream-tree",
+    "reasonRejected": "Теряет fork-оптимизации IQ4_XS/FDEC/STAGING_ONE."
+   }
+  ]
+ },
+ "acceptance": {
+  "status": "pending",
+  "gateResult": "not-run",
+  "notes": "Candidate merge в worktree tmp/wt-f73230dbd; сборка CUDA идёт; N review и runtime GPU — следующие шаги."
+ }
+}

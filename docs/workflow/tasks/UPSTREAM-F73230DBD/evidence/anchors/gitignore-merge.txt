@@ -1,0 +1,5 @@
+id: gitignore-merge
+decision: ours
+ours: 5cf895ea93090869262658fada95486d72ddad2f .gitignore:129 (# локальная копия llama.cpp)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 .gitignore:133 (_tmp_audit/)
+reason: Объединены два независимых правила одним блоком без потери ours/upstream.

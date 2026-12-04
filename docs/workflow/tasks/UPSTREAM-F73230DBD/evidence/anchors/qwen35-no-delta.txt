@@ -1,0 +1,5 @@
+id: qwen35-no-delta
+decision: ours
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/qwen35:1 (qwen35)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/qwen35:1 (qwen35)
+reason: Строка-инвариант: qwen35 не затронут merge.

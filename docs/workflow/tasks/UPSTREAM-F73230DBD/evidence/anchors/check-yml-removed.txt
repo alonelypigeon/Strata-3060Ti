@@ -1,0 +1,5 @@
+id: check-yml-removed
+decision: ours
+ours: 5cf895ea93090869262658fada95486d72ddad2f .github/workflows/check.yml:1 (removed-by-fork)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 .github/workflows/check.yml:120 (shard: 1/4)
+reason: Удаление осознано (11cbea3a8); upstream-шардинг к форку неприменим.
