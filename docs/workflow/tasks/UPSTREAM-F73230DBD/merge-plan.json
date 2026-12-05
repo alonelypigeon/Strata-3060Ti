@@ -777,10 +777,10 @@
     "evidence/anchors/iq-kernels-pascal.txt"
    ],
    "upstreamStatus": "partial",
-   "oursAlgorithm": "Fork-условие sm_70 (Volta) с тремя полями per[dev].",
+   "oursAlgorithm": "Fork-файл iq_kernels.cu с Q2_K MMVQ и P2; upstream-строка per[dev] влита точечно.",
    "upstreamAlgorithm": "Upstream добавил четвёртое поле pascal (sm_61) и helper cc_of.",
    "contract": {
-    "ours": "Fork-условие sm_70 (Volta) с тремя полями per[dev].",
+    "ours": "Fork-файл iq_kernels.cu с Q2_K MMVQ и P2; upstream-строка per[dev] влита точечно.",
     "upstream": "Upstream добавил четвёртое поле pascal (sm_61) и helper cc_of.",
     "equivalence": "compatible",
     "numericalTolerance": null,
@@ -909,8 +909,8 @@
     "rationale": "Оценка по фактическим conflict-маркерам merge; точные линии фиксирует сборка."
    },
    "reworkEffect": "same",
-   "decision": "upstream",
-   "reason": "Наш вариант с 3 полями сломал бы агрегат с 4 полями; смысл sm_70 сохранён upstream-термином.",
+   "decision": "ours",
+   "reason": "Трёхстороннее слияние: 194 из 195 fork-строк на месте, конфликтная per[dev] принята в upstream-виде (pascal, 4 поля), sm_70 через volta. Потерю find N.",
    "evidence": [
     "evidence/anchors/iq-kernels-pascal.txt"
    ],

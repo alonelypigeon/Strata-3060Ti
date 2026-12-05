@@ -1,5 +1,5 @@
 id: iq-kernels-pascal
-decision: upstream
+decision: ours
 ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/iq_kernels.cu:6676 (cc_major_of(major) == 7)
 upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/iq_kernels.cu:6678 (pascal && major == 6 && minor == 1)
-reason: Наш вариант с 3 полями сломал бы агрегат с 4 полями; смысл sm_70 сохранён upstream-термином.
+reason: Трёхстороннее слияние: 194 из 195 fork-строк на месте, конфликтная per[dev] принята в upstream-виде (pascal, 4 поля), sm_70 через volta. Потерю find N.
