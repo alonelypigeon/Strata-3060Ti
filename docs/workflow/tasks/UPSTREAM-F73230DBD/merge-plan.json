@@ -1655,59 +1655,87 @@
  "evidence": {
   "build": {
    "status": "not-run",
-   "reason": "CUDA-сборка запущена (G:/tmp/build-f73230); результат в checks."
+   "reason": "CUDA-сборка запущена (G:/tmp/build-f73230); результат в checks.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Сборка на этом пине не переснималась: инкрементальный прогон rc=0 после 39c5b3d93 (strata.exe 198 202 880 Б, strata-q36.exe 110 091 776 Б, CUDA 13.3, MSVC 14.51, sm_86;89;120), журнал лежит вне репозитория в G:/tmp/build-f73230. Статус будет переведён в passed отдельным коммитом вместе с перенесённым носителем и argv-командой съёма."
   },
   "tests": {
    "status": "not-run",
-   "reason": "pytest/tools/check после сборки."
+   "reason": "pytest/tools/check после сборки.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Полный pytest terminal/tests запущен на коде этого пина в 12:29Z с флагом -s и TEMP/TMP на томе C: (носитель tmp/nmerge71/pytest-75213cdf2.out); между тестируемым пином 75213cdf2 и этим кода не менялось - различие только в плане. Числа падений и контроль на ours 5cf895ea9 будут внесены после окончания прогона."
   },
   "correctness": {
    "status": "not-run",
-   "reason": "Exact parity/quality — после сборки и N."
+   "reason": "Exact parity/quality — после сборки и N.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: прогоны корректности на этом пине не снимались - по порядку хозяина GPU-замеры идут после остановки сеансов и закрытия dmaster."
   },
   "quality": {
    "status": "not-run",
-   "reason": "Quality needle/QA — после сборки."
+   "reason": "Quality needle/QA — после сборки.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: качество (coder, general) на этом пине не измерялось; окно эталонов 2026-11-22 остаётся снятым на более старом бинарнике."
   },
   "route": {
    "status": "not-run",
-   "reason": "Route smoke — после сборки."
+   "reason": "Route smoke — после сборки.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: сверка фактических режимов маршрутов требует живых прогонов на GPU, на этом пине их нет; заявленные в конфликтах режимы подтверждены только чтением кода."
   },
   "fallback": {
    "status": "not-run",
-   "reason": "Fallback smoke — после сборки."
+   "reason": "Fallback smoke — после сборки.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: откатные пути (MMVQ, GRP, volta-ветка) на этом пине не проверялись прогоном; по коду ветки восстановлены, это статическая находка, а не замер."
   },
   "backends": {
    "status": "not-run",
-   "reason": "CUDA только; HIP/SYCL/Metal/CPU не в этом раунде."
+   "reason": "CUDA только; HIP/SYCL/Metal/CPU не в этом раунде.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: собран только CUDA (sm_86;89;120); HIP, SYCL и Metal на этом хосте не строились, поэтому покрытие бэкендов не полное."
   },
   "architectureReview": {
    "status": "not-run",
-   "reason": "Ждёт N review на candidateRef."
+   "reason": "Ждёт N review на candidateRef.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнено: раздел заполняет ревьюер N; запись от A была бы подделкой вердикта, поэтому статус остаётся not-run с этой же ревизией."
   },
   "benchmarksResources": {
    "status": "not-run",
-   "reason": "Замеры после сборки и N."
+   "reason": "Замеры после сборки и N.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: бенчмарки prefill/decode и профиль ресурсов на этом пине не снимались."
   },
   "implementationCombinations": {
    "status": "not-run",
-   "reason": "Комбинации реализаций не тестировались; план без hybrid-решений."
+   "reason": "Комбинации реализаций не тестировались; план без hybrid-решений.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: матрица реализаций (upstream-only, ours-only, hybrid, delta) на этом пине не прогонялась."
   },
   "targetCoverage": {
    "status": "not-run",
-   "reason": "Покрытие целей — после N."
+   "reason": "Покрытие целей — после N.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не мерилось отдельной меркой: покрытие целей апстрима (qwen4, iq_pack, moe) подтверждено только разбором конфликтных строк матрицы и diff по qwen35."
   },
   "regression": {
    "status": "not-run",
-   "reason": "Регрессия qwen35/q36 — сборка/тесты."
+   "reason": "Регрессия qwen35/q36 — сборка/тесты.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не выполнялось: регрессия скорости на этом пине не измерялась; контроль падений тестов планируется отдельным прогоном на ours 5cf895ea9, чтобы не смешивать два тяжёлых замера в одном окне."
   },
   "bisect": {
    "status": "not-applicable",
-   "reason": "Не требуется: merge без бисекции."
+   "reason": "Не требуется: merge без бисекции.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не применимо: конфликтные блоки разрешены по матрице и закрыты якорями по трём ревизиям, бисектирование не потребовалось. Признание остаётся за ревьюером N."
   },
   "rollback": {
    "status": "not-applicable",
-   "reason": "Rollback — backup tag upstream-0.2.27-premerge-2026-12-05."
+   "reason": "Rollback — backup tag upstream-0.2.27-premerge-2026-12-05.",
+   "revision": "da6ab11529776a8b6f7d93a74d8aae870a7ea6fd",
+   "details": "Не применимо: откат на ours не готовится - ветка-страховка upstream-0.2.27-premerge-2026-12-05 указывает на пин до мержа, а кандидат лежит в отдельной ветке sync/upstream-f73230dbd. Признание остаётся за ревьюером N."
   }
  },
  "checks": [
