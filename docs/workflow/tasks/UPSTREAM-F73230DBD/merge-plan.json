@@ -1653,10 +1653,15 @@
  "invariantsChanged": [],
  "evidence": {
   "build": {
-   "status": "not-run",
-   "reason": "CUDA-сборка запущена (G:/tmp/build-f73230); результат в checks.",
+   "status": "passed",
+   "reason": "CUDA-сборка кандидата снята: configure rc=0 за 9 с, build rc=0 за 1 087 с, мерка гигиены rc=0, маркеры 29/29 на новом exe и на пине.",
    "revision": "sync/upstream-f73230dbd",
-   "details": "Сборка на этом пине не переснималась: инкрементальный прогон rc=0 после 39c5b3d93 (strata.exe 198 202 880 Б, strata-q36.exe 110 091 776 Б, CUDA 13.3, MSVC 14.51, sm_86;89;120), журнал лежит вне репозитория в G:/tmp/build-f73230. Статус будет переведён в passed отдельным коммитом вместе с перенесённым носителем и argv-командой съёма."
+   "details": "Сборка на дереве 39c5b3d93 (CUDA 13.3.33, MSVC 14.51.36231, sm_86;89;120, STRATA_PORTABLE=ON): strata.exe 198 202 880 Б sha256 beda8d5adc7b, strata-q36.exe 110 091 776 Б sha256 616e99d4f182. Между этим пином и HEAD кандидата изменён один вне-docs файл terminal/data/settings-register.json (+2128/-2098), а его производитель tools/settings_register.py пишет только реестр и docs/SETTINGS.md - в компилируемые носители он не входит, поэтому бинари представляют код кандидата. Негативный контроль мерки маркеров зелёный по условию скрипта (rc=1, markers_found 0 на носителе без маркеров). Граница: точечная порча одного маркера из реального exe не снималась, HIP и SYCL в этой конфигурации выключены.",
+   "date": "2026-12-05",
+   "artifact": "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/cuda-build/cuda-candidate-39c5b3d93.txt",
+   "artifacts": [
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/cuda-build/build-f73230-fix-all-final.log"
+   ]
   },
   "tests": {
    "status": "not-run",

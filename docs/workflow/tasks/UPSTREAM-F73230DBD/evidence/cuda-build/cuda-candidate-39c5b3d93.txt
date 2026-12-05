@@ -1,0 +1,70 @@
+id: build
+revision: sync/upstream-f73230dbd
+собрано на дереве: 39c5b3d93 (строка журнала «голова дерева: 39c5b3d93», 03:54:34)
+дата съёмки: 2026-12-05, окно 03:54:33 - 04:13:04 локального времени (UTC+3)
+
+## Команда съёма (argv, без shell-строки)
+
+pwsh -NoProfile -File E:/eXample/Documents/Source/Github/_work_with_llm/glm/scripts/build_strata_nommq_2026-11-19.ps1
+    -Mode all
+Логи: build-f73230-fix-all-final.log (55 336 Б, копия лежит рядом: evidence/build/build-f73230-fix-all-final.log)
+и прежний прогон до фикса iq_kernels - build-f73230-all-final.log (1 133 373 Б, вердикт rc=7 «гигиена сборки красная»).
+
+Фактическая конфигурация, восстановленная из журнала:
+
+cmake -S C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd/engine -B G:/tmp/build-f73230 -G Ninja
+    -DCMAKE_CUDA_ARCHITECTURES=86;89;120 -DSTRATA_AMD_COMMUNITY_TUNING=ON -DSTRATA_BUILD_CONVERSATION_TESTS=OFF
+    -DSTRATA_BUILD_HY4=OFF -DSTRATA_BUILD_INKLING=ON -DSTRATA_BUILD_INKLING2=ON -DSTRATA_BUILD_SPLIT=OFF
+    -DSTRATA_BUILD_TESTS=ON -DSTRATA_ENABLE_CUDA=ON -DSTRATA_ENABLE_HIP=OFF -DSTRATA_ENABLE_SYCL=OFF
+    -DSTRATA_EXPERIMENTAL_SM60=OFF -DSTRATA_GEOMETRY=flash_next -DSTRATA_HIP_GFX906=OFF -DSTRATA_KEEP_SYMBOLS=OFF
+    -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_OWN_CPU_QUANT=ON -DSTRATA_PARITY_GFX1100_QSA_SCORES=OFF
+    -DSTRATA_PORTABLE=ON -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_WERROR=OFF -DSTRATA_WINDOW_MAX_T=auto
+
+## Что снято
+
+- Префлайт: зелёный (03:54:37); саботаж-контроль носителя переноса опций: зелёный (03:54:37) -
+  «перенесено: -DSTRATA_PORTABLE=ON -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF», «исходы проверки кэша:
+  own=own foreign=foreign:E:\other\tree none=no-home-line», «несуществующий cmake-файл даёт ноль живых
+  опций: True»; перенесено опций 21, брошено 1 (STRATA_INK_BUILD_PREFIX_TESTS=OFF - её нет в слитом дереве).
+- Свободно на томе сборки: 131,8 ГиБ. Компиляторы: nvcc F:/CUDA/cuda-13.3/bin/nvcc.exe (CUDA 13.3.33),
+  cl.exe MSVC 14.51.36231 Hostx64/x64.
+- configure: rc=0 за 9 с (03:54:49), «Configuring done (6.7s)», «Generating done (1.4s)».
+- build: rc=0 за 1 087 с (04:12:56), цели [5/6] strata-q36.exe и [6/6] strata.exe слинкованы.
+- Двоичные носители (сняты 16:14 тем же файлом, чем меряются остальные отпечатки):
+  strata.exe 198 202 880 Б, sha256 beda8d5adc7bcf0fbc769983f80d2938015321294dbf77d14ea61e0c7c80dfd8, штамп 04:12:45;
+  strata-q36.exe 110 091 776 Б, sha256 616e99d4f1824b0fd64bcdb16af65c9c737ce338182cfce587eb90a4bf780b8a, штамп 04:12:22.
+- Мерка гигиены сборки: rc=0; "red": []; "required_not_measured": []; в "not_measured" только
+  git_ggml_pin (в слитом дереве нет .git, поэтому «коммитов src/ по штамп exe: не измерено»);
+  ggml_pin сверен по vendor_vs_pin: pin_full 3cf03257f219, files_in_pin 3608, compared 918.
+- Мерка маркеров на новом exe: rc=0, маркеров 29/29, коммитов с подтверждённым маркером 16 из 16, пропавших 0.
+- Тот же контроль на пине F:/tmp/upstream-0.2.23-build: rc=0, маркеров 29/29 (носители 106 964 480 Б и
+  191 951 360 Б) - мерка воспроизводит счёт на эталонной сборке, а не только на этой.
+- Негативный контроль мерки: те же имена носителей, содержимое без маркеров (copied CMakeCache.txt, 49 272 Б) -
+  rc=1, markers_found 0. Это ровно ожидаемый исход по условию самого скрипта съёмки
+  (build_strata_nommq_2026-11-19.ps1:294 `if ($rcS -ne 1 -or $jS.markers_found -ne 0) { return 8 }`), то есть
+  контроль зелёный; «вердикт: rc=0» на строке 485 учитывает его, а не игнорирует.
+
+## Почему бинарь относится к кандидату, а не к старому пину
+
+Сборка сделана на дереве 39c5b3d93; между ним и HEAD кандидата изменён ровно один вне-docs файл:
+
+    git diff --stat 39c5b3d93 HEAD -- . ':(exclude)docs'
+    terminal/data/settings-register.json | 4226 +++++++++++++++---------------
+    1 file changed, 2128 insertions(+), 2098 deletions(-)
+
+Этот файл не входит ни в один компилируемый носитель: его единственный производитель -
+tools/settings_register.py, который пишет сам реестр (:736) и страницу docs/SETTINGS.md (:765);
+Потребителей пути в C++/CMake/CUDA-исходниках - 0 (grep по *.cpp, *.h, *.hpp, *.cu, *.cuh, *.ps1, *.sh,
+*.cmake, CMakeLists.txt даёт только tools/settings_register.py, его тест и docs). Значит, двоичные
+артефакты этого съёма представляют код кандидата побайтово; пересборка ради JSON-реестра не меняет exe.
+
+## Граница доказательства
+
+- Счётчики маркеров 29/29 доказывают присутствие меток в exe и живость мерки на пустом носителе, но не
+  доказывают различение отдельного маркера: контроль подменяет весь носитель файлом без маркеров, а не
+  вырезает один маркер из реальной сборки. Точечная (per-token) порча носителя в этом съёме не снималась.
+- HIP и SYCL ветки в этой конфигурации выключены (-DSTRATA_ENABLE_HIP=OFF, -DSTRATA_ENABLE_SYCL=OFF),
+  поэтому носитель покрывает CUDA+CPU-сборку; доказательства по бэкендам - отдельная категория evidence.
+- Журнал 1 133 373 Б прежнего (до-фиксного) прогона не перенесён в репозиторий из-за размера; он остаётся
+  в E:/eXample/Documents/Source/Github/_work_with_llm/glm/2026-12-05_session/upstream-merge-71/ и красным
+  свидетельством того, что hygiene-мерка реально срабатывает (вердикт rc=7 на дереве без iq_kernels).

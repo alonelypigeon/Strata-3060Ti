@@ -1,0 +1,485 @@
+03:54:33 ggml в слитом дереве: 3cf03257f219afbe7334045ff7c6a06ac68c627d Sun Sep 20 16:08:11 2026 +0800
+03:54:34 голова дерева: 39c5b3d93
+03:54:34 nvcc: F:\CUDA\cuda-13.3\bin\nvcc.exe
+03:54:37 кэш сборочного дерева: own
+03:54:37 свободно на томе сборки: 131,8 ГиБ
+03:54:37 префлайт: зелёный
+03:54:37 саботаж-контроль носителя
+03:54:37 перенесено: -DSTRATA_PORTABLE=ON -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF
+03:54:37 брошено апстримом: STRATA_MMQ=ON STRATA_MMQ_KQUANTS=ON STRATA_MMQ_TQ_OVERLAY=ON
+03:54:37 исходы проверки кэша: own=own foreign=foreign:E:\other\tree none=no-home-line
+03:54:37 несуществующий cmake-файл даёт ноль живых опций: True
+03:54:37 саботаж-контроль: зелёный
+03:54:37 перенесено опций: 21; брошено: 1
+03:54:37   брошена (её нет в слитом дереве): STRATA_INK_BUILD_PREFIX_TESTS=OFF
+03:54:37 vcvars: F:\Program Files\Microsoft Visual Studio\18\Professional
+03:54:40 cmake: C:\Projects\Strata-3060Ti\engine\terminal\.venv\Lib\site-packages\cmake\data\bin\cmake.exe ; ninja: C:\Projects\Strata-3060Ti\engine\terminal\.venv\Scripts\ninja.exe
+03:54:40 cmake -S C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine -B G:/tmp/build-f73230 -G Ninja -DCMAKE_CUDA_ARCHITECTURES=86;89;120 -DSTRATA_AMD_COMMUNITY_TUNING=ON -DSTRATA_BUILD_CONVERSATION_TESTS=OFF -DSTRATA_BUILD_HY4=OFF -DSTRATA_BUILD_INKLING=ON -DSTRATA_BUILD_INKLING2=ON -DSTRATA_BUILD_SPLIT=OFF -DSTRATA_BUILD_TESTS=ON -DSTRATA_ENABLE_CUDA=ON -DSTRATA_ENABLE_HIP=OFF -DSTRATA_ENABLE_SYCL=OFF -DSTRATA_EXPERIMENTAL_SM60=OFF -DSTRATA_GEOMETRY=flash_next -DSTRATA_HIP_GFX906=OFF -DSTRATA_KEEP_SYMBOLS=OFF -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_OWN_CPU_QUANT=ON -DSTRATA_PARITY_GFX1100_QSA_SCORES=OFF -DSTRATA_PORTABLE=ON -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_WERROR=OFF -DSTRATA_WINDOW_MAX_T=auto
+cfg -- strata: compiled geometry flash_next (default)
+cfg -- Strata: verify / batch windows hold up to 8 rows
+cfg -- Strata: CUDA enabled, arch 86;89;120
+cfg -- Strata: CUDA 13.3.33 cuBLASLt MXFP8 (VEC32_UE8M0) dense prefill enabled
+cfg -- strata: pack/full/experts.bin absent - the expert arena load test is NOT registered
+cfg -- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+cfg -- CMAKE_SYSTEM_PROCESSOR: AMD64
+cfg -- CMAKE_GENERATOR_PLATFORM: 
+cfg -- GGML_SYSTEM_ARCH: x86
+cfg -- x86 detected
+cfg -- Adding CPU backend variant ggml-cpu: /arch:AVX2 GGML_AVX2;GGML_FMA;GGML_F16C;__BMI2__;GGML_BMI2
+cfg -- ggml version: 0.24.0
+cfg -- ggml commit:  39c5b3d93
+cfg -- Strata: Blackwell mxf4nvf4 + mxf8f6f4 prompt & hardware FP4 decode kernels enabled (120a-real)
+cfg -- Strata: Strata's own prompt kernels and the FP16 path
+cfg -- strata tests: ON - cpu, cuda
+cfg -- Configuring done (6.7s)
+cfg -- Generating done (1.4s)
+cfg -- Build files have been written to: G:/tmp/build-f73230
+03:54:49 configure rc=0 за 9 с
+03:54:49 кэш после настройки: own
+03:54:49 настройка: зелёная
+bld [1/6] Building C object ggml\src\CMakeFiles\ggml-base.dir\ggml.c.obj
+bld [2/6] Linking CXX static library ggml\src\ggml-base.lib
+bld [3/6] Building CUDA object CMakeFiles\strata_kernels.dir\src\kernels\cuda\iq_kernels.cu.obj
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(5739): warning #20058-D: the #pragma unroll must precede a loop
+bld   #pragma unroll
+bld           ^
+bld 
+bld Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3861): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_gu_l_kernel<LT,LX,RPW,SL,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with LT=true, LX=true, RPW=4, SL=true, TS=true]" at line 4018
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3972): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_down_l_kernel<LX,RPW,SL,TS,BAL>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with LX=true, RPW=4, SL=true, TS=true, BAL=1]" at line 4026
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=12, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=7, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=8, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8]" at line 6996
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=13, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7]" at line 6997
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=16, SG=1, TI=true]" at line 7084
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=18, SG=1, TI=true]" at line 7085
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=21, SG=1, TI=true]" at line 7086
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=23, SG=1, TI=true]" at line 7087
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=22, SG=1, TI=true]" at line 7088
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(7524): warning #177-D: function "strata::kernels::<unnamed>::w2_h2" was declared but never referenced
+bld   __declspec(__device__) __forceinline half2 w2_h2(uint32_t v) { half2 h; memcpy(&h, &v, 4); return h; }
+bld                                              ^
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(5739): warning #20058-D: the #pragma unroll must precede a loop
+bld   #pragma unroll
+bld           ^
+bld 
+bld Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3861): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_gu_l_kernel<LT,LX,RPW,SL,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with LT=true, LX=true, RPW=4, SL=true, TS=true]" at line 4018
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3972): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_down_l_kernel<LX,RPW,SL,TS,BAL>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with LX=true, RPW=4, SL=true, TS=true, BAL=1]" at line 4026
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=12, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=7, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=8, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8]" at line 6996
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=13, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7]" at line 6997
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=16, SG=1, TI=true]" at line 7084
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=18, SG=1, TI=true]" at line 7085
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=21, SG=1, TI=true]" at line 7086
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=23, SG=1, TI=true]" at line 7087
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=22, SG=1, TI=true]" at line 7088
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(7524): warning #177-D: function "strata::kernels::<unnamed>::w2_h2" was declared but never referenced
+bld   __declspec(__device__) __forceinline half2 w2_h2(uint32_t v) { half2 h; memcpy(&h, &v, 4); return h; }
+bld                                              ^
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(5739): warning #20058-D: the #pragma unroll must precede a loop
+bld   #pragma unroll
+bld           ^
+bld 
+bld Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3861): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_gu_l_kernel<LT,LX,RPW,SL,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with LT=true, LX=true, RPW=4, SL=true, TS=true]" at line 4018
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3972): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s26_down_l_kernel<LX,RPW,SL,TS,BAL>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with LX=true, RPW=4, SL=true, TS=true, BAL=1]" at line 4026
+bld             instantiation of "void strata::kernels::<unnamed>::s26_launch_l<LT,LX,RG,RD,SL,FQ,TS,BD>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with LT=true, LX=true, RG=4, RD=4, SL=true, FQ=true, TS=true, BD=1]" at line 6946
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=12, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=7, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=7]" at line 6995
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4196): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_down_kernel<TD,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *) [with TD=8, LX=true, RPW=4, TS=true]" at line 4216
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=12, TD=8]" at line 6996
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4115): warning #128-D: loop is not reachable
+bld           for (int q = 0; q < RPW; ++q)
+bld           ^
+bld           detected during:
+bld             instantiation of "void strata::kernels::<unnamed>::s27_gu_kernel<TG,LX,RPW,TS>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=13, LX=true, RPW=4, TS=true]" at line 4213
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch<TG,TD,LX,RG,RD,TS>(const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7, LX=true, RG=4, RD=4, TS=true]" at line 4223
+bld             instantiation of "void strata::kernels::<unnamed>::s27_launch_ts<TG,TD>(__nv_bool, const strata::kernels::NativeExpertLayout &, int64_t, cudaStream_t, const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, float *, float *, float *, block_q8_1 *, float *, long long) [with TG=13, TD=7]" at line 6997
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=16, SG=1, TI=true]" at line 7084
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=18, SG=1, TI=true]" at line 7085
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=21, SG=1, TI=true]" at line 7086
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=23, SG=1, TI=true]" at line 7087
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(6162): warning #128-D: loop is not reachable
+bld               for (int j = 0; j < cn; ++j) {
+bld               ^
+bld           detected during instantiation of "void strata::kernels::native_gu_lds_kernel<TG,SG,TI>(const unsigned long long *, const int32_t *, const int32_t *, const int32_t *, const block_q8_1 *, strata::kernels::NativeExpertLayout, float *, float *) [with TG=22, SG=1, TI=true]" at line 7088
+bld 
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(7524): warning #177-D: function "strata::kernels::<unnamed>::w2_h2" was declared but never referenced
+bld   __declspec(__device__) __forceinline half2 w2_h2(uint32_t v) { half2 h; memcpy(&h, &v, 4); return h; }
+bld                                              ^
+bld 
+bld iq_kernels.cu
+bld tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.cpp
+bld C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd/engine/include\strata/kernels/cpu/expert.hpp(36): warning C4244: инициализация: преобразование "const int64_t" в "const int", возможна потеря данных
+bld C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd/engine/include\strata/kernels/cpu/expert.hpp(37): warning C4244: инициализация: преобразование "const int64_t" в "const int", возможна потеря данных
+bld C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd/engine/include\strata/kernels/cpu/expert.hpp(38): warning C4244: инициализация: преобразование "const int64_t" в "const int", возможна потеря данных
+bld C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd/engine/include\strata/kernels/cpu/expert.hpp(78): warning C4324: strata::kernels::cpu::ActQ: структура была дополнена нулями из-за описателя выравнивания
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(1507): warning C4324: strata::kernels::_GLOBAL__N__52a0e74c_13_iq_kernels_cu_8289e10f::Split<10>::W: структура была дополнена нулями из-за описателя выравнивания
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(750): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(12): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(18): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(18): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(16): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(35): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(67): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(14): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(6): warning C4211: нестандартное расширение: переопределение extern в static
+bld E:\Temp\tmpxft_00006dfc_00000000-7_iq_kernels.compute_120.cudafe1.stub.c(12): warning C4211: нестандартное расширение: переопределение extern в static
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4374): warning C4459: объявление "g_no_sub16_gu" скрывает глобальное объявление
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(3567): note:  см. объявление "strata::kernels::_GLOBAL__N__52a0e74c_13_iq_kernels_cu_8289e10f::g_no_sub16_gu"
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(4374): note: контекст создания экземпляра шаблона (сначала самый старый)
+bld C:\Projects\Strata-3060Ti\tmp\wt-f73230dbd\engine\src\kernels\cuda\iq_kernels.cu(7117): note: выполняется компиляция ссылки на экземпляр шаблон функции "void strata::kernels::_GLOBAL__N__52a0e74c_13_iq_kernels_cu_8289e10f::launch_gu<16>(dim3,cudaStream_t,const unsigned __int64 *,const int32_t *,const int32_t *,const int32_t *,const block_q8_1 *,const strata::kernels::NativeExpertLayout &,float *,float *)"
+bld [4/6] Linking CXX static library strata_kernels.lib
+bld [5/6] Linking CXX executable strata-q36.exe
+bld [6/6] Linking CXX executable strata.exe
+04:12:56 build rc=0 за 1 087 с
+04:12:56 strata.exe = 198 202 880 Б, штамп 2026-12-05 04:12:45
+04:12:56 strata-q36.exe = 110 091 776 Б, штамп 2026-12-05 04:12:22
+04:12:58 мерка гигиены rc=0
+hyg ╨║╨╛╨╝╨╝╨╕╤В╨╛╨▓ src/ ╨┐╨╛╨╖╨╢╨╡ ╤И╤В╨░╨╝╨┐╨░ exe: ╨╜╨╡ ╨╕╨╖╨╝╨╡╤А╨╡╨╜╨╛ (╨╜╨╡╤В .git)
+hyg {
+hyg  "stamp": "2026-12-05T04:12:56",
+hyg  "builddir": "G:/tmp/build-f73230",
+hyg  "gates": {
+hyg   "╤Д╨╗╨░╨│╨╕_cxx": {
+hyg    "ok": true,
+hyg    "note": "CXX 453/453 ╤Б /O2, /Ob2 453, /DNDEBUG 453, /Od 0; CUDA 0/96 - ╤Б╨┐╤А╨░╨▓╨╛╤З╨╜╨╛, ╨┐╨░╤А╨╕╤В╨╡╤В CUDA ╨╝╨╡╤А╤П╨╡╤В ╨┐╤А╨╡╤Д╨╗╨░╨╣╨╜",
+hyg    "required": true
+hyg   },
+hyg   "╨║╤Н╤И_cmake": {
+hyg    "ok": true,
+hyg    "note": "╨╛╨╢╨╕╨┤╨░╨╜╨╕╤П ╨┐╨╛ CMAKE_BUILD_TYPE ╤Б╨╛╨▓╨┐╨░╨╗╨╕",
+hyg    "required": true
+hyg   },
+hyg   "╨▒╨╕╨╜╨░╤А╨╜╨╕╨║_╨╡╤Б╤В╤М": {
+hyg    "ok": true,
+hyg    "note": "110091776 ╨С, sha8 616e99d4f1824b0f",
+hyg    "required": true
+hyg   },
+hyg   "git_engine": {
+hyg    "ok": true,
+hyg    "note": "HEAD 39c5b3d93 ╨╛╤В 2026-12-05 03:54:24 +0300, ╨│╤А╤П╨╖╨╜╤Л╤Е ╨┐╤Г╤В╨╡╨╣ 0, untracked 0",
+hyg    "required": true
+hyg   },
+hyg   "git_ggml_pin": {
+hyg    "ok": null,
+hyg    "note": "╨╜╨╡╤В .git (╨┐╨╕╨╜ ╨┤╨╡╤А╨╢╨╕╤В CI ╨┐╨╛ GGML_PIN, ╨╜╨╡ ╤Н╤В╨╛ ╨┤╨╡╤А╨╡╨▓╨╛)",
+hyg    "required": false
+hyg   },
+hyg   "╨┤╤А╨░╨╣╨▓╨╡╤А_╤Б╨╜╤П╤В": {
+hyg    "ok": true,
+hyg    "note": "621.01",
+hyg    "required": false
+hyg   },
+hyg   "ggml_╨╕╤Б╤В╨╛╤З╨╜╨╕╨║_╤А╨░╨▓╨╡╨╜_╨┐╨╕╨╜╤Г": {
+hyg    "ok": true,
+hyg    "note": "918 ╤Д╨░╨╣╨╗╨╛╨▓ ╨┐╨╛╨▒╨░╨╣╤В╨╛╨▓╨╛ ╤А╨░╨▓╨╜╤Л ╨▒╨╗╨╛╨▒╨░╨╝ ╨┐╨╕╨╜╨░ 3cf03257f219 (╨╗╨╕╤И╨╜╨╕╤Е ╨║╨╛╨┤╨░ ╨╜╨╡╤В); ╨╜╨░ ╨┤╨╕╤Б╨║╨╡ ╨▓╤Б╨╡╨│╨╛ 919, ╨▓╨╜╨╡ ╨┤╨╡╤А╨╡╨▓╨░ ╨┐╨╕╨╜╨░ 2690 ╨┐╤Г╤В╨╡╨╣ ╨┐╨╕╨╜╨░ - ╨╛╨▒╤А╨╡╨╖╨░╨╜ CI-╤А╨░╤Б╨┐╨░╨║╨╛╨▓╨║╨╛╨╣",
+hyg    "required": true
+hyg   }
+hyg  },
+hyg  "required": [
+hyg   "╤Д╨╗╨░╨│╨╕_cxx",
+hyg   "╨║╤Н╤И_cmake",
+hyg   "╨▒╨╕╨╜╨░╤А╨╜╨╕╨║_╨╡╤Б╤В╤М",
+hyg   "git_engine",
+hyg   "ggml_╨╕╤Б╤В╨╛╤З╨╜╨╕╨║_╤А╨░╨▓╨╡╨╜_╨┐╨╕╨╜╤Г"
+hyg  ],
+hyg  "data": {
+hyg   "flags": {
+hyg    "cxx_rules": 453,
+hyg    "cxx_o2": 453,
+hyg    "cxx_ob2": 453,
+hyg    "cxx_ndebug": 453,
+hyg    "cxx_od": 0,
+hyg    "cuda_rules": 96,
+hyg    "cuda_o2": 0
+hyg   },
+hyg   "cache": {
+hyg    "checked": {
+hyg     "CMAKE_BUILD_TYPE": "Release"
+hyg    },
+hyg    "mismatch": {},
+hyg    "watch": {
+hyg     "STRATA_MMQ": null,
+hyg     "STRATA_MMQ_TQ_OVERLAY": null,
+hyg     "STRATA_GGML_DIR": null,
+hyg     "CMAKE_CUDA_ARCHITECTURES": "86;89;120",
+hyg     "CMAKE_CXX_COMPILER": "F:\\Program Files\\Microsoft Visual Studio\\18\\Professional\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+hyg     "CMAKE_CUDA_COMPILER": "F:\\CUDA\\cuda-13.3\\bin\\nvcc.exe"
+hyg    }
+hyg   },
+hyg   "exe": {
+hyg    "path": "G:/tmp/build-f73230\\strata-q36.exe",
+hyg    "bytes": 110091776,
+hyg    "mtime": "2026-12-05T04:12:22",
+hyg    "sha8": "616e99d4f1824b0f"
+hyg   },
+hyg   "engine": {
+hyg    "repo": "C:/Projects/Strata-3060Ti/tmp/wt-f73230dbd",
+hyg    "ok": true,
+hyg    "head": "39c5b3d93",
+hyg    "dirty": 0,
+hyg    "untracked": 0,
+hyg    "commit_date": "2026-12-05 03:54:24 +0300"
+hyg   },
+hyg   "ggml_pin": {
+hyg    "repo": "C:\\Projects\\Strata-3060Ti\\engine\\engine\\third_party\\strata-llama",
+hyg    "ok": false,
+hyg    "why": "╨╜╨╡╤В .git"
+hyg   },
+hyg   "nvidia": {
+hyg    "ok": true,
+hyg    "driver": "621.01",
+hyg    "raw": "621.01, NVIDIA GeForce RTX 3060 Ti, 170.00 W, 200.00 W, 8192 MiB, 210 MHz, 405 MHz, 7001 MHz",
+hyg    "gpu": {
+hyg     "driver": "621.01",
+hyg     "name": "NVIDIA GeForce RTX 3060 Ti",
+hyg     "power_limit_w": "170.00 W",
+hyg     "power_max_w": "200.00 W",
+hyg     "mem_total": "8192 MiB",
+hyg     "clock_sm": "210 MHz",
+hyg     "clock_mem": "405 MHz",
+hyg     "clock_max_mem": "7001 MHz"
+hyg    }
+hyg   },
+hyg   "code_gap_src": {
+hyg    "ok": false,
+hyg    "why": "╨╜╨╡╤В .git"
+hyg   },
+hyg   "vendor_vs_pin": {
+hyg    "ok": true,
+hyg    "repo": "C:\\Projects\\Strata-3060Ti\\llama.cpp",
+hyg    "pin_full": "3cf03257f219",
+hyg    "files_in_pin": 3608,
+hyg    "compared": 918,
+hyg    "files_on_disk": 919,
+hyg    "absent_on_disk": 2690,
+hyg    "diverge": [],
+hyg    "diverge_n": 0,
+hyg    "extra": [],
+hyg    "extra_n": 0
+hyg   }
+hyg  },
+hyg  "verdict": {
+hyg   "red": [],
+hyg   "not_measured": [
+hyg    "git_ggml_pin"
+hyg   ],
+hyg   "required_not_measured": [],
+hyg   "rc": 0
+hyg  }
+hyg }
+mark strata-q36.exe: 106,964,480 ╨С / strata.exe: 191,951,360 ╨С / strata: ╨╝╨░╤А╨║╨╡╤А╨╛╨▓ 29/29, ╨║╨╛╨╝╨╝╨╕╤В╨╛╨▓ ╤Б ╨┐╨╛╨┤╤В╨▓╨╡╤А╨╢╨┤╤С╨╜╨╜╤Л╨╝ ╨╝╨░╤А╨║╨╡╤А╨╛╨╝ 16 ╨╕╨╖ 16 / ╨╝╨╡╤А╨░: patch-markers-pin.json
+04:13:04 контроль мерки на пине F:\tmp\upstream-0.2.23-build: rc=0, маркеров 29/29
+mark strata-q36.exe: 110,091,776 ╨С / strata.exe: 198,202,880 ╨С / strata: ╨╝╨░╤А╨║╨╡╤А╨╛╨▓ 29/29, ╨║╨╛╨╝╨╝╨╕╤В╨╛╨▓ ╤Б ╨┐╨╛╨┤╤В╨▓╨╡╤А╨╢╨┤╤С╨╜╨╜╤Л╨╝ ╨╝╨░╤А╨║╨╡╤А╨╛╨╝ 16 ╨╕╨╖ 16 / ╨╝╨╡╤А╨░: patch-markers-new.json
+04:13:04 мерка маркеров на новом exe: rc=0, маркеров 29/29, пропавших 0
+mut strata-q36.exe: 49,272 ╨С
+mut strata.exe: 49,272 ╨С
+mut strata: ╨╝╨░╤А╨║╨╡╤А╨╛╨▓ 0/29, ╨║╨╛╨╝╨╝╨╕╤В╨╛╨▓ ╤Б ╨┐╨╛╨┤╤В╨▓╨╡╤А╨╢╨┤╤С╨╜╨╜╤Л╨╝ ╨╝╨░╤А╨║╨╡╤А╨╛╨╝ 0 ╨╕╨╖ 16
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [kernel] 'k_fa_prefill' (╨║╨╛╨╝╨╝╨╕╤В cc4da32c): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [kernel] 'k_kv_f16_kv' (╨║╨╛╨╝╨╝╨╕╤В 28f39156): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [kernel] 'k_route_count_scan' (╨║╨╛╨╝╨╝╨╕╤В 4569b243): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'strata-q36: --cache-type takes fp32, q8_0, q5_1, q5_0 or q4_0' (╨║╨╛╨╝╨╝╨╕╤В 9ecacd60): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'strata-q36: --cache-type-k and --cache-type-v only work as a pair' (╨║╨╛╨╝╨╝╨╕╤В 9ecacd60): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'expert misses (E.d_miss)' (╨║╨╛╨╝╨╝╨╕╤В 2e1c2a04): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'expert scratch (E.ecpu)' (╨║╨╛╨╝╨╝╨╕╤В 2e1c2a04): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'expert slot table (H.slot_of_d)' (╨║╨╛╨╝╨╝╨╕╤В 2033a9dc): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'expert slots (L.blobs), layer' (╨║╨╛╨╝╨╝╨╕╤В 2033a9dc): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'expert slots, all in VRAM (L.blobs)' (╨║╨╛╨╝╨╝╨╕╤В 2033a9dc): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] "no host memory for a layer's experts (" (╨║╨╛╨╝╨╝╨╕╤В 4b679a76): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'prompt staging (E.stage[0])' (╨║╨╛╨╝╨╝╨╕╤В 2e1c2a04): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'prompt staging (E.stage[1])' (╨║╨╛╨╝╨╝╨╕╤В 2e1c2a04): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'strata-q36: --kv k8v4 wants a format per cache and q36 stores K and V in one' (╨║╨╛╨╝╨╝╨╕╤В 9ecacd60): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_ATT_MB' (╨║╨╛╨╝╨╝╨╕╤В efec68e7): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FA_CHECK' (╨║╨╛╨╝╨╝╨╕╤В cc4da32c): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FA_LAYER' (╨║╨╛╨╝╨╝╨╕╤В cc4da32c): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FA_LOG' (╨║╨╛╨╝╨╝╨╕╤В cc4da32c): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FA_TILE' (╨║╨╛╨╝╨╝╨╕╤В cc4da32c): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_PINNED_LAYERS' (╨║╨╛╨╝╨╝╨╕╤В 53a8f8ca): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_PROFILE' (╨║╨╛╨╝╨╝╨╕╤В 59855142): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_SUPER_CHUNK' (╨║╨╛╨╝╨╝╨╕╤В 36dddeb1): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_P4' (╨║╨╛╨╝╨╝╨╕╤В 9a1700f22): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_EXPERT_CACHE_MB' (╨║╨╛╨╝╨╝╨╕╤В 0678f6ff6): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_REBALANCE' (╨║╨╛╨╝╨╝╨╕╤В d53ebc8fb): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_SWAPS' (╨║╨╛╨╝╨╝╨╕╤В d53ebc8fb): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FA_PROF' (╨║╨╛╨╝╨╝╨╕╤В 30d71e316): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FDEC' (╨║╨╛╨╝╨╝╨╕╤В 0987a29d8): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut   ╨Я╨а╨Ю╨Я╨Р╨Ы [literal] 'STRATA_Q36_FDEC_CHECK' (╨║╨╛╨╝╨╝╨╕╤В 0987a29d8): ╨╕╤Б╨║╨░╨╗╨╕ ╨▓ strata-q36.exe, strata.exe, ╨╜╨╡╤В ╨╜╨╕ ╨▓ ╨╛╨┤╨╜╨╛╨╝ ╨╜╨╛╤Б╨╕╤В╨╡╨╗╨╡
+mut ╨╝╨╡╤А╨░: patch-markers-mutation.json
+04:13:04 мутационный контроль мерки маркеров: rc=1, найдено 0
+04:13:04 вердикт: rc=0
