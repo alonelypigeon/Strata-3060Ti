@@ -893,4 +893,3 @@ def launch_parallel(build: str, vram_gib: float | None, ram_gib: float, ctx: int
     if build not in BUILDS:
         return table
     return max(1, min(int(table), resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark, fp8_kv=fp8_kv)))
-

@@ -620,7 +620,7 @@ def render_page(entries):
             out.append(f"| `{e['name'].replace('|', '/')}` | {e['note'].replace('|', '/')} | {e['kind']} | {e['status']} |")
         out.append("")
     out.append("")
-    return "\n".join(out)
+    return "\n".join(out).rstrip("\n") + "\n"
 
 
 # ---------------------------------------------------------------- build
