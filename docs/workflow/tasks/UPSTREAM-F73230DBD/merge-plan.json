@@ -1635,7 +1635,7 @@
    },
    "reworkEffect": "same",
    "decision": "upstream",
-   "reason": "Единственная строка qwen35 изменилась upstream-рефакторингом; q36ref.cu candidate == upstream.",
+   "reason": "Fork qwen35 содержит 8 наших файлов; upstream добавил только rename в q36ref.cu (2bf99cd02). Проверки: остальные файлы qwen35 candidate == ours, q36ref.cu candidate == upstream.",
    "evidence": [
     "evidence/anchors/qwen35-upstream-rename.txt"
    ],
@@ -1703,7 +1703,22 @@
  },
  "checks": [
   {
-   "name": "qwen35 matches upstream",
+   "name": "qwen35 fork files unchanged",
+   "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "5cf895ea93090869262658fada95486d72ddad2f",
+    "sync/upstream-f73230dbd",
+    "--",
+    "engine/src/qwen35",
+    "engine/include/strata/qwen35",
+    ":(exclude)engine/src/qwen35/q36ref.cu"
+   ],
+   "cwd": "."
+  },
+  {
+   "name": "qwen35 q36ref equals upstream",
    "command": [
     "git",
     "diff",
@@ -1711,8 +1726,7 @@
     "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
     "sync/upstream-f73230dbd",
     "--",
-    "engine/src/qwen35",
-    "engine/include/strata/qwen35"
+    "engine/src/qwen35/q36ref.cu"
    ],
    "cwd": "."
   },
