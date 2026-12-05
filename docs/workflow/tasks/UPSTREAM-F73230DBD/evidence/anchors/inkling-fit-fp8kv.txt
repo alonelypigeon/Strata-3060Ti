@@ -1,5 +1,15 @@
 id: inkling-fit-fp8kv
 decision: upstream
-ours: 5cf895ea93090869262658fada95486d72ddad2f terminal/strata_control/inkling_fit.py:896 (resident_parallel(table))
-upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 terminal/strata_control/inkling_fit.py:898 (fp8_kv=fp8_kv)
-reason: Однострочная дельта upstream; форк-строка была старой копией без нового аргумента.
+ours: 5cf895ea93090869262658fada95486d72ddad2f terminal/strata_control/inkling_fit.py:710 (resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 terminal/strata_control/inkling_fit.py:895 (sm=sm, dspark=dspark, fp8_kv=fp8_kv)
+reason: Однострочная дельта upstream: в candidate вз upstream-вызов resident_parallel с fp8_kv; наш вызов без нового аргумента был старой копией и сохранён только как ours-сторона якоря.
+
+Съёмка read-only, 05.12 (дерево кандидата не менялось):
+  git show 5cf895ea9:terminal/strata_control/inkling_fit.py | wc -l -> 710 строк
+  git show f73230dbd:terminal/strata_control/inkling_fit.py | wc -l -> 896 строк (кандидат - те же 896)
+  git grep -n -F "resident_parallel(table)" 5cf895ea9 -> 0 вхождений (якорь был выдуман)
+  git grep -n -F "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark" 5cf895ea9 -- terminal/strata_control/inkling_fit.py -> 1 вхождение, строка 710
+  git grep -n -F "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark" sync/upstream-f73230dbd -- terminal/strata_control/inkling_fit.py
+    -> 1 вхождение, строка 895: ours-вызов является префиксом кандидатного (upstream добавил `, fp8_kv=fp8_kv`),
+       поэтому один якорь резолвится в ours и в кандидате без отдельного candidateAnchor
+  git grep -n -F "sm=sm, dspark=dspark, fp8_kv=fp8_kv" f73230dbd -- terminal/strata_control/inkling_fit.py -> 1 вхождение, строка 895

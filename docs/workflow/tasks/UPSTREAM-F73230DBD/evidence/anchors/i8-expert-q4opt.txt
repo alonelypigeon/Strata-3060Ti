@@ -1,5 +1,23 @@
 id: i8-expert-q4opt
 decision: ours
-ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/i8_expert.cuh:63 (i8_d_type t == 23)
-upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/i8_expert.cuh:66 (STRATA_Q4_OPT)
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/i8_expert.cuh:62 (i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; })
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/i8_expert.cuh:62 (STRATA_Q4_OPT)
 reason: Гибрид: upstream Q4_OPT-ветка плюс наши типы 20 (gu) и 23 (down) в обеих ветках.
+
+Съёмка read-only, 05.12 (дерево кандидата не менялось); вхождения считаны с `:(exclude)docs`, чтобы текст
+самого плана не подделывал попадание:
+  git grep -n -F "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }" 5cf895ea9 -- engine/src/kernels/cuda/i8_expert.cuh
+    -> 1 вхождение, строка 62 (полная строка ours: декларация + комментарии `// 23: IQ4_XS down (0216-accel P2)`
+       и `// (13, 14: Q5_K / Q6_K down of UD-Q4_K_XL; ...)`)
+  git grep -n -F "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }" f73230dbd -- engine/src/kernels/cuda/i8_expert.cuh
+    -> 0 вхождений: upstream-ветки down держат `t == 12 || t == 20 || ...` (без 23) и `... || t == 14; }` без 23
+  git grep -n -F "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }" sync/upstream-f73230dbd -- engine/src/kernels/cuda/i8_expert.cuh
+    -> 1 вхождение, строка 65 (#else-ветка; над ней строка 62 = `#ifdef STRATA_Q4_OPT`, строка 63 = upstream-форма)
+  git grep -n -F "STRATA_Q4_OPT" f73230dbd -- engine/src/kernels/cuda/i8_expert.cuh
+    -> строки 62 и 1192 (в плане было указано 66)
+Прежний якорь:
+  git grep -n -F "i8_d_type t == 23" 5cf895ea9 -- engine/src/kernels/cuda/i8_expert.cuh -> 0 вхождений,
+    т. е. ours-anchor-missing:i8-expert-q4opt был честной сработкой: подстроки в файле нет.
+Форма якоря выбрана без ведущего `//`, потому что anchor_exists сначала прогоняет path_in_ref
+(git ls-tree -z --full-tree <ref> -- <якорь>), а git отказывает строке, начинающейся с `//`
+(«is outside repository»): план с таким якорем даёт result=invalid rc=2 вместо разбора блокеров.

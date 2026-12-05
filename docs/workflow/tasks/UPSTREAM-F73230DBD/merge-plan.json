@@ -553,19 +553,19 @@
   },
   {
    "id": "i8-expert-q4opt",
-   "oursAnchor": "i8_d_type t == 23",
+   "oursAnchor": "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }",
    "upstreamAnchor": "STRATA_Q4_OPT",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
      "path": "engine/src/kernels/cuda/i8_expert.cuh",
-     "line": 63,
-     "symbol": "i8_d_type t == 23"
+     "line": 62,
+     "symbol": "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "path": "engine/src/kernels/cuda/i8_expert.cuh",
-     "line": 66,
+     "line": 62,
      "symbol": "STRATA_Q4_OPT"
     }
    },
@@ -577,7 +577,7 @@
      "grep",
      "-n",
      "-F",
-     "i8_d_type t == 23",
+     "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
      "engine/src/kernels/cuda/i8_expert.cuh"
@@ -587,7 +587,7 @@
      "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "sync/upstream-f73230dbd"
     ],
-    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+    "notes": "Grep по ours даёт строку 62 целиком, якорь = её декларация без хвостового комментария: подстроки `i8_d_type t == 23` в файле нет (между именем функции и `t == 23` стоит `(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || `). Якорь уникален: 1 вхождение в ours (строка 62), 0 в upstream (его ветка down не держит t == 23), 1 в кандидате (строка 65 - наша #else-ветка, #ifdef STRATA_Q4_OPT над ней на строке 62). Якорь = её декларация без хвостового комментария. Проверено: merge_gate/gitops.py в anchor_exists сначала вызывает path_in_ref (git ls-tree -z --full-tree <ref> -- <якорь>), а git отказывает по пути, начинающемуся с `//` («is outside repository»), и git отказывает по пути, начинающемуся с `//` («is outside repository»), и `check` падает в result=invalid rc=2 вместо списка блокеров. Это дефект носителя якоря, а не плана: проверено зондом ls-tree по всем девяти якорям матрицы - rc=0 у всех, кроме варианта с `//`."
    },
    "anchorEvidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/i8-expert-q4opt.txt"
@@ -709,7 +709,8 @@
      "Сохранить fork-типы 20/23 и upstream #ifdef STRATA_Q4_OPT в обеих ветках d_type."
     ],
     "ours": [
-     "i8_d_type t == 23"
+     "i8_d_type(int t) { return t == 20 || t == 42 || t == 6 || t == 8 || t == 7 || t == 13 || t == 14 || t == 23; }",
+     "i8_d_type(int t)"
     ],
     "upstream": [
      "STRATA_Q4_OPT"
@@ -737,27 +738,20 @@
   },
   {
    "id": "iq-kernels-pascal",
-   "oursAnchor": "cc_major_of(major) == 7",
-   "candidateAnchor": "volta && strata::cc_of(major, minor) == 70",
+   "oursAnchor": "sm > 0, (size_t) sm, (size_t) res",
    "upstreamAnchor": "pascal && major == 6 && minor == 1",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
      "path": "engine/src/kernels/cuda/iq_kernels.cu",
      "line": 6669,
-     "symbol": "cc_major_of(major) == 7"
-    },
-    "candidate": {
-     "ref": "sync/upstream-f73230dbd",
-     "path": "engine/src/kernels/cuda/iq_kernels.cu",
-     "line": 6675,
-     "symbol": "volta && strata::cc_of(major, minor) == 70"
+     "symbol": "sm > 0, (size_t) sm, (size_t) res"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "path": "engine/src/kernels/cuda/iq_kernels.cu",
-     "line": 6678,
-     "symbol": "pascal && major == 6 && minor == 1"
+     "line": 6890,
+     "symbol": "sm > 0, (size_t) sm, (size_t) res"
     }
    },
    "anchorStatus": "adapted",
@@ -768,7 +762,7 @@
      "grep",
      "-n",
      "-F",
-     "cc_major_of(major) == 7",
+     "sm > 0, (size_t) sm, (size_t) res",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
      "engine/src/kernels/cuda/iq_kernels.cu"
@@ -778,7 +772,7 @@
      "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "sync/upstream-f73230dbd"
     ],
-    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+    "notes": "Наш литерал `cc_major_of(major) == 7` в кандидате переименован upstream'ом в `volta && strata::cc_of(major, minor) == 70`, поэтому как oursAnchor он не резолвится в кандидате. Якорь - общий хвост того же утверждения `per[dev] = {...}`, по одному вхождению на всех трёх ревизиях (ours 6669, upstream 6890, кандидат 6675); адаптированная форма описана в compatibility.candidate и в носителе, а не в отдельном якорном поле: merge-plan.schema.json запрещает дополнительные поля строки матрицы (additionalProperties=false), а гейт читает candidateAnchor из gitops.py - расхождение передано ревьюеру N отдельным пунктом."
    },
    "anchorEvidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/iq-kernels-pascal.txt"
@@ -897,13 +891,16 @@
      "Взять upstream-структуру per[dev] (4 поля); наше sm_70-условие входит в терминал volta."
     ],
     "ours": [
-     "cc_major_of(major) == 7"
+     "cc_major_of(major) == 7",
+     "sm > 0, (size_t) sm, (size_t) res"
     ],
     "upstream": [
-     "pascal && major == 6 && minor == 1"
+     "pascal && major == 6 && minor == 1",
+     "sm > 0, (size_t) sm, (size_t) res"
     ],
     "candidate": [
-     "volta && strata::cc_of(major, minor) == 70"
+     "volta && strata::cc_of(major, minor) == 70",
+     "pascal && major == 6 && minor == 1"
     ],
     "evidence": []
    },
@@ -919,7 +916,7 @@
    },
    "reworkEffect": "same",
    "decision": "ours",
-   "reason": "Трёхстороннее слияние: 194 из 195 fork-строк на месте, конфликтная per[dev] принята в upstream-виде (pascal, 4 поля), sm_70 через volta. Потерю find N.",
+   "reason": "Трёхстороннее слияние: конфликтная строка per[dev] принята в upstream-виде (volta + pascal, 4 поля), наше sm_70-условие входит в терминал volta; якорь - общий хвост строки, живущий во всех трёх ревизиях.",
    "evidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/iq-kernels-pascal.txt"
    ],
@@ -927,20 +924,20 @@
   },
   {
    "id": "moe-fused-iq-xs",
-   "oursAnchor": "T_IQ4_XS",
-   "upstreamAnchor": "native_w11_kernel<T_Q5_K>",
+   "oursAnchor": "default: launch<T_IQ4_XS, true>",
+   "upstreamAnchor": "(t == T_Q5_K || t == T_Q6_K) && D_ROWS_K % 256 == 0",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
      "path": "engine/src/prefill/moe_fused_iq.cu",
-     "line": 4024,
-     "symbol": "T_IQ4_XS"
+     "line": 4096,
+     "symbol": "default: launch<T_IQ4_XS, true>"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "path": "engine/src/prefill/moe_fused_iq.cu",
-     "line": 4027,
-     "symbol": "native_w11_kernel<T_Q5_K>"
+     "line": 211,
+     "symbol": "(t == T_Q5_K || t == T_Q6_K) && D_ROWS_K % 256 == 0"
     }
    },
    "anchorStatus": "adapted",
@@ -951,7 +948,7 @@
      "grep",
      "-n",
      "-F",
-     "T_IQ4_XS",
+     "default: launch<T_IQ4_XS, true>",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
      "engine/src/prefill/moe_fused_iq.cu"
@@ -961,7 +958,7 @@
      "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "sync/upstream-f73230dbd"
     ],
-    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+    "notes": "Прежний upstream-якорь `native_w11_kernel<T_Q5_K>` не существует ни в upstream, ни в ours: 2 «вхождения» в кандидате были в docs (текст самого плана), т. е. гейт находил якорь в нашей же заявке. Взят фактический предикат upstream из sw_gu256 (строка 211: down-ветка Q5_K/Q6_K при D_ROWS_K % 256 == 0, иначе IQ4_NL). ours-якорь был `T_IQ4_XS` - слишком общий (31 вхождение в ours), а anchorLocations.ours.line 4024 указывал на std::copy, а не на ветку IQ4_XS; теперь это строка 4096 (`default: launch<T_IQ4_XS, true>`), по два вхождения на реф (ww- и ws-блоки)."
    },
    "anchorEvidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/moe-fused-iq-xs.txt"
@@ -1083,10 +1080,12 @@
      "Порядок: IQ4_XS-ветка форка, затем upstream constexpr-блок Q5_K/Q6_K/IQ4_NL."
     ],
     "ours": [
+     "default: launch<T_IQ4_XS, true>",
      "T_IQ4_XS"
     ],
     "upstream": [
-     "native_w11_kernel<T_Q5_K>"
+     "(t == T_Q5_K || t == T_Q6_K) && D_ROWS_K % 256 == 0",
+     "T_IQ4_NL"
     ],
     "candidate": [],
     "evidence": []
@@ -1103,7 +1102,7 @@
    },
    "reworkEffect": "same",
    "decision": "ours",
-   "reason": "Обе ветки независимы по d_type; fallback IQ4_NL сохранён.",
+   "reason": "Обе ветки независимы по d_type: наша IQ4_XS-ветка (default) сохранена, upstream constexpr-блок Q5_K/Q6_K при D_ROWS_K % 256 == 0 принят как есть, fallback IQ4_NL жив.",
    "evidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/moe-fused-iq-xs.txt"
    ],
@@ -1111,20 +1110,20 @@
   },
   {
    "id": "inkling-fit-fp8kv",
-   "oursAnchor": "resident_parallel(table)",
-   "upstreamAnchor": "fp8_kv=fp8_kv",
+   "oursAnchor": "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark",
+   "upstreamAnchor": "sm=sm, dspark=dspark, fp8_kv=fp8_kv",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
      "path": "terminal/strata_control/inkling_fit.py",
-     "line": 896,
-     "symbol": "resident_parallel(table)"
+     "line": 710,
+     "symbol": "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "path": "terminal/strata_control/inkling_fit.py",
-     "line": 898,
-     "symbol": "fp8_kv=fp8_kv"
+     "line": 895,
+     "symbol": "sm=sm, dspark=dspark, fp8_kv=fp8_kv"
     }
    },
    "anchorStatus": "adapted",
@@ -1135,7 +1134,7 @@
      "grep",
      "-n",
      "-F",
-     "resident_parallel(table)",
+     "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
      "terminal/strata_control/inkling_fit.py"
@@ -1145,7 +1144,7 @@
      "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "sync/upstream-f73230dbd"
     ],
-    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+    "notes": "Прежний ours-якорь `resident_parallel(table)` не встречался нигде, а указанный номер строки 896 больше ours-файла (710 строк; 896 - длина upstream-версии). ours-вызов является точным префиксом кандидатного, поэтому один и тот же якорь резолвится в ours (710) и в кандидате (895) и candidateAnchor не нужен; upstreamAnchor - фактический конец строки 895."
    },
    "anchorEvidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/inkling-fit-fp8kv.txt"
@@ -1264,10 +1263,11 @@
      "Взять upstream: новый параметр обязателен для расчёта памяти."
     ],
     "ours": [
-     "resident_parallel(table)"
+     "resident_parallel(build, vram_gib, ram_gib, ctx, cap=int(table), backend=backend, desktop=desktop, sm=sm, dspark=dspark"
     ],
     "upstream": [
-     "fp8_kv=fp8_kv"
+     "sm=sm, dspark=dspark, fp8_kv=fp8_kv",
+     "def resident_parallel(build: str"
     ],
     "candidate": [],
     "evidence": []
@@ -1284,7 +1284,7 @@
    },
    "reworkEffect": "same",
    "decision": "upstream",
-   "reason": "Однострочная дельта upstream; форк-строка была старой копией без нового аргумента.",
+   "reason": "Однострочная дельта upstream: в candidate вз upstream-вызов resident_parallel с fp8_kv; наш вызов без нового аргумента был старой копией и сохранён только как ours-сторона якоря.",
    "evidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/inkling-fit-fp8kv.txt"
    ],
@@ -1292,41 +1292,39 @@
   },
   {
    "id": "check-yml-removed",
-   "oursAnchor": "removed-by-fork",
-   "upstreamAnchor": "shard: 1/4",
+   "oursAnchor": "# Portable-комплект, автоматика: сборка серверов Страты по требованию.",
+   "upstreamAnchor": "shard: \"1/4\"",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
-     "path": ".github/workflows/check.yml",
-     "line": 1,
-     "symbol": "removed-by-fork"
+     "path": ".github/workflows/kit-build.yml",
+     "line": 2,
+     "symbol": "# Portable-комплект, автоматика: сборка серверов Страты по требованию."
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "path": ".github/workflows/check.yml",
-     "line": 120,
-     "symbol": "shard: 1/4"
+     "line": 121,
+     "symbol": "shard: \"1/4\""
     }
    },
-   "anchorStatus": "adapted",
+   "anchorStatus": "preserved",
    "anchorMethod": {
-    "method": "symbol-search",
+    "method": "source-review",
     "command": [
      "git",
-     "grep",
-     "-n",
-     "-F",
-     "removed-by-fork",
+     "ls-tree",
+     "--name-only",
+     "-r",
      "5cf895ea93090869262658fada95486d72ddad2f",
-     "--",
-     ".github/workflows/check.yml"
+     ".github/workflows"
     ],
     "checkedRefs": [
      "5cf895ea93090869262658fada95486d72ddad2f",
      "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
      "sync/upstream-f73230dbd"
     ],
-    "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
+    "notes": "Удалённый форком файл не может дать ours-строку: в ours нет ни .github/workflows/check.yml, ни текста `removed-by-fork` (прежний якорь был вымышленным маркером). Якорь переведён на живой CI-файл форка kit-build.yml:2 - он байт-в-байт равен кандидатной версии (sha256 ab1d86defefec8ef64eea5d059c205f23237f6131b8e3a33efce2a617e93c027 на ours и candidate), т. е. состояние ours через мерж не изменилось: отсюда anchorStatus=preserved. Отсутствие check.yml доказано ls-tree: ours и candidate - 3 файла (intel-runner, kit-build, kit-release), upstream - 13; upstream-якорь исправлен на фактический `shard: \"1/4\"` (с кавычками, check.yml:121)."
    },
    "anchorEvidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/check-yml-removed.txt"
@@ -1445,10 +1443,11 @@
      "Сохранить удаление: форк не использует GitHub Actions CI."
     ],
     "ours": [
-     "removed-by-fork"
+     "# Portable-комплект, автоматика: сборка серверов Страты по требованию."
     ],
     "upstream": [
-     "shard: 1/4"
+     "shard: \"1/4\"",
+     "py-tests"
     ],
     "candidate": [],
     "evidence": []
@@ -1465,7 +1464,7 @@
    },
    "reworkEffect": "same",
    "decision": "ours",
-   "reason": "Удаление осознано (11cbea3a8); upstream-шардинг к форку неприменим.",
+   "reason": "Удаление осознано (11cbea3a8): форк не использует upstream-пайплайн check.yml, его CI живёт в kit-build/kit-release; upstream-шардинг py-tests к форку неприменим.",
    "evidence": [
     "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/check-yml-removed.txt"
    ],

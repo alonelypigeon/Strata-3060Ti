@@ -1,5 +1,18 @@
 id: check-yml-removed
 decision: ours
-ours: 5cf895ea93090869262658fada95486d72ddad2f .github/workflows/check.yml:1 (removed-by-fork)
-upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 .github/workflows/check.yml:120 (shard: 1/4)
-reason: Удаление осознано (11cbea3a8); upstream-шардинг к форку неприменим.
+ours: 5cf895ea93090869262658fada95486d72ddad2f .github/workflows/kit-build.yml:2 (# Portable-комплект, автоматика: сборка серверов Страты по требованию.)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 .github/workflows/check.yml:121 (shard: "1/4")
+reason: Удаление осознано (11cbea3a8): форк не использует upstream-пайплайн check.yml, его CI живёт в kit-build/kit-release; upstream-шардинг py-tests к форку неприменим.
+
+Съёмка read-only, 05.12 (дерево кандидата не менялось):
+  git ls-tree --name-only -r 5cf895ea9 .github/workflows
+    -> intel-runner.yml, kit-build.yml, kit-release.yml (check.yml удалён форком, коммит 11cbea3a8)
+  git ls-tree --name-only -r f73230dbd .github/workflows -> 13 файлов, включая check.yml
+  git ls-tree --name-only -r sync/upstream-f73230dbd .github/workflows -> те же 3 файла (удаление сохранено)
+  git grep -n -F "shard: "1/4"" f73230dbd -- .github/workflows/check.yml -> 1 вхождение, строка 121
+     (в плане было `shard: 1/4` без кавычек - такой подстроки в файле нет)
+  git show 5cf895ea9:.github/workflows/kit-build.yml | sha256sum -> ab1d86defefec8ef64eea5d059c205f23237f6131b8e3a33efce2a617e93c027
+  git show sync/upstream-f73230dbd:.github/workflows/kit-build.yml | sha256sum -> то же значение
+  git grep -n -F "# Portable-комплект, автоматика: сборка серверов Страты по требованию." 5cf895ea9 -- .github/workflows/kit-build.yml -> 1 вхождение, строка 2
+Вывод: sentinel `removed-by-fork` не являлся строкой ни одного файла; отсутствие check.yml в ours -
+факт дерева, а не строки, поэтому oursAnchor переведён на живой CI-файл форка, а anchorStatus - в preserved.

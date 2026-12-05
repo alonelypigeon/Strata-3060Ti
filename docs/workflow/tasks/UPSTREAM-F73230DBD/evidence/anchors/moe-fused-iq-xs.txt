@@ -1,5 +1,15 @@
 id: moe-fused-iq-xs
 decision: ours
-ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/prefill/moe_fused_iq.cu:4024 (T_IQ4_XS)
-upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/prefill/moe_fused_iq.cu:4027 (native_w11_kernel<T_Q5_K>)
-reason: Обе ветки независимы по d_type; fallback IQ4_NL сохранён.
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/prefill/moe_fused_iq.cu:4096 (default: launch<T_IQ4_XS, true>)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/prefill/moe_fused_iq.cu:211 ((t == T_Q5_K || t == T_Q6_K) && D_ROWS_K % 256 == 0)
+reason: Обе ветки независимы по d_type: наша IQ4_XS-ветка (default) сохранена, upstream constexpr-блок Q5_K/Q6_K при D_ROWS_K % 256 == 0 принят как есть, fallback IQ4_NL жив.
+
+Съёмка read-only, 05.12 (дерево кандидата не менялось):
+  git grep -n -F "native_w11_kernel<T_Q5_K>" f73230dbd -- ':(exclude)docs' -> 0 вхождений
+  git grep -n -F "native_w11_kernel<T_Q5_K>" sync/upstream-f73230dbd -> 2 вхождения, оба в docs (текст плана)
+  git grep -n -F "(t == T_Q5_K || t == T_Q6_K) && D_ROWS_K % 256 == 0" f73230dbd -- engine/src/prefill/moe_fused_iq.cu
+    -> строки 211 и 3118 (211 - предикат sw_gu256: down Q5_K/Q6_K только при D_ROWS_K % 256 == 0)
+  git grep -n -F "default: launch<T_IQ4_XS, true>" 5cf895ea9 -- engine/src/prefill/moe_fused_iq.cu -> строки 4096 и 4156
+  git grep -n -F "default: launch<T_IQ4_XS, true>" sync/upstream-f73230dbd -- engine/src/prefill/moe_fused_iq.cu -> строки 4113 и 4173
+Вывод: upstreamAnchor ссылался на несуществующий шаблонный инстанс и «находился» только в наших же docs;
+кроме того anchorLocations.ours.line 4024 указывал на `std::copy`, а не на IQ4_XS-ветку.

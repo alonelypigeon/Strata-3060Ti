@@ -1,18 +1,21 @@
 id: iq-kernels-pascal
 decision: ours
-ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/iq_kernels.cu:6669 (cc_major_of(major) == 7)
-candidate: sync/upstream-f73230dbd (3170d6ab5) engine/src/kernels/cuda/iq_kernels.cu:6675 (volta && strata::cc_of(major, minor) == 70)
-upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/iq_kernels.cu:6678 (pascal && major == 6 && minor == 1)
-reason: Трёхстороннее слияние: 194 из 195 fork-строк на месте, конфликтная per[dev] принята в upstream-виде (pascal, 4 поля), sm_70 через volta. Потерю find N.
+ours: 5cf895ea93090869262658fada95486d72ddad2f engine/src/kernels/cuda/iq_kernels.cu:6669 (sm > 0, (size_t) sm, (size_t) res)
+upstream: f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 engine/src/kernels/cuda/iq_kernels.cu:6890 (pascal && major == 6 && minor == 1)
+reason: Трёхстороннее слияние: конфликтная строка per[dev] принята в upstream-виде (volta + pascal, 4 поля), наше sm_70-условие входит в терминал volta; якорь - общий хвост строки, живущий во всех трёх ревизиях.
 
-Съёмка read-only, 05.12, дерево кандидата не менялось:
-  git grep -n -F "cc_major_of(major) == 7" 5cf895ea93090869262658fada95486d72ddad2f -- engine/src/kernels/cuda/iq_kernels.cu
-    -> 1 вхождение, строка 6669
-  git grep -n -F "volta && strata::cc_of(major, minor) == 70" 5cf895ea93090869262658fada95486d72ddad2f -- engine/src/kernels/cuda/iq_kernels.cu
-    -> 0 вхождений (адаптированная форма живёт только в кандидате)
-  git grep -n -F "volta && strata::cc_of(major, minor) == 70" 3170d6ab5 -- engine/src/kernels/cuda/iq_kernels.cu
-    -> 1 вхождение, строка 6675
-
-До этой правки поле oursAnchor держало литерал кандидата, поэтому гейт считал ours-якорь отсутствующим
-(ours-anchor-missing:iq-kernels-pascal). Теперь oursAnchor = литерал ours, адаптированная форма вынесена
-в candidateAnchor, а anchorLocations и compatibility описывают обе стороны раздельно.
+Съёмка read-only, 05.12 (дерево кандидата не менялось):
+  git grep -n -F "sm > 0, (size_t) sm, (size_t) res" 5cf895ea9 -- engine/src/kernels/cuda/iq_kernels.cu
+    -> 1 вхождение, строка 6669: `per[dev] = {strata::cc_major_of(major) == 7 && strata::cc_minor_of(minor) == 0
+       && sm > 0, (size_t) sm, (size_t) res};`
+  git grep -n -F "sm > 0, (size_t) sm, (size_t) res" f73230dbd -- engine/src/kernels/cuda/iq_kernels.cu
+    -> 1 вхождение, строка 6890: `per[dev] = {volta && strata::cc_of(major, minor) == 70 && sm > 0,
+       (size_t) sm, (size_t) res, pascal && major == 6 && minor == 1};`
+  git grep -n -F "sm > 0, (size_t) sm, (size_t) res" sync/upstream-f73230dbd -- engine/src/kernels/cuda/iq_kernels.cu
+    -> 1 вхождение, строка 6675 (upstream-форма + наш порядок полей сохранён)
+Почему не прежний литерал: `cc_major_of(major) == 7` существует только в ours - upstream переименовал
+хелпер в `cc_of(major, minor) == 70`, и гейт по этой причине давал ours-anchor-not-in-candidate.
+Форма правки: candidateAnchor и anchorLocations.candidate из строки убраны, потому что
+merge-plan.schema.json объявляет matrixItem с additionalProperties=false и не перечисляет эти поля,
+а `upstream_merge.py check` грузит план именно со схемой (merge_gate/plan.py:539). Проверка гейтом
+`check` (cli.py) схемы не делает - отсюда расхождение двух точек входа, оно передано ревьюеру N.
