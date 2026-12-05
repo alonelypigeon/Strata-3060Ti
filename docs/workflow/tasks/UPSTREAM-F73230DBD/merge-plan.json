@@ -45,7 +45,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/gitignore-merge.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/gitignore-merge.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Наше правило локальной копии llama.cpp.",
@@ -81,7 +81,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/gitignore-merge.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/gitignore-merge.txt"
      ]
     }
    ],
@@ -185,7 +185,7 @@
    "decision": "ours",
    "reason": "Объединены два независимых правила одним блоком без потери ours/upstream.",
    "evidence": [
-    "evidence/anchors/gitignore-merge.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/gitignore-merge.txt"
    ],
    "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
   },
@@ -228,7 +228,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/settings-md-regenerate.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-md-regenerate.txt"
    ],
    "upstreamStatus": "partial",
    "oursAlgorithm": "Наши строки FDEC/STAGING_ONE/DOWN_SUB8 с ссылками на upstream-merges.",
@@ -264,7 +264,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/settings-md-regenerate.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-md-regenerate.txt"
      ]
     }
    ],
@@ -368,7 +368,7 @@
    "decision": "upstream",
    "reason": "Генерируемый файл; источник истины — генератор. После --docs 1805 настроек, расхождение с upstream снято.",
    "evidence": [
-    "evidence/anchors/settings-md-regenerate.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-md-regenerate.txt"
    ],
    "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
   },
@@ -411,7 +411,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/settings-register-regenerate.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-register-regenerate.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Наш снимок 2046/1233 строк.",
@@ -447,7 +447,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/settings-register-regenerate.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-register-regenerate.txt"
      ]
     }
    ],
@@ -547,7 +547,7 @@
    "decision": "upstream",
    "reason": "Генератор записал 1805 настроек из живого дерева; ручное слияние 373 блоков не имеет смысла.",
    "evidence": [
-    "evidence/anchors/settings-register-regenerate.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/settings-register-regenerate.txt"
    ],
    "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
   },
@@ -590,7 +590,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/i8-expert-q4opt.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/i8-expert-q4opt.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Fork: IQ4_NL (20) в gate/up и IQ4_XS (23) в down (0216-accel P2).",
@@ -626,7 +626,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/i8-expert-q4opt.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/i8-expert-q4opt.txt"
      ]
     }
    ],
@@ -731,7 +731,7 @@
    "decision": "ours",
    "reason": "Гибрид: upstream Q4_OPT-ветка плюс наши типы 20 (gu) и 23 (down) в обеих ветках.",
    "evidence": [
-    "evidence/anchors/i8-expert-q4opt.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/i8-expert-q4opt.txt"
    ],
    "commitRef": "8e2f2af948f2949bff97b0788a5ac050b3b3d53f"
   },
@@ -781,7 +781,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/iq-kernels-pascal.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/iq-kernels-pascal.txt"
    ],
    "upstreamStatus": "partial",
    "oursAlgorithm": "Fork-файл iq_kernels.cu с Q2_K MMVQ и P2; upstream-строка per[dev] влита точечно.",
@@ -817,7 +817,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/iq-kernels-pascal.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/iq-kernels-pascal.txt"
      ]
     }
    ],
@@ -921,7 +921,7 @@
    "decision": "ours",
    "reason": "Трёхстороннее слияние: 194 из 195 fork-строк на месте, конфликтная per[dev] принята в upstream-виде (pascal, 4 поля), sm_70 через volta. Потерю find N.",
    "evidence": [
-    "evidence/anchors/iq-kernels-pascal.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/iq-kernels-pascal.txt"
    ],
    "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
   },
@@ -964,7 +964,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/moe-fused-iq-xs.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/moe-fused-iq-xs.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Fork: отдельная ветка down для IQ4_XS.",
@@ -1000,7 +1000,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/moe-fused-iq-xs.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/moe-fused-iq-xs.txt"
      ]
     }
    ],
@@ -1105,7 +1105,7 @@
    "decision": "ours",
    "reason": "Обе ветки независимы по d_type; fallback IQ4_NL сохранён.",
    "evidence": [
-    "evidence/anchors/moe-fused-iq-xs.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/moe-fused-iq-xs.txt"
    ],
    "commitRef": "5cf895ea93090869262658fada95486d72ddad2f"
   },
@@ -1148,7 +1148,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/inkling-fit-fp8kv.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/inkling-fit-fp8kv.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Fork-вызов resident_parallel без fp8_kv.",
@@ -1184,7 +1184,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/inkling-fit-fp8kv.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/inkling-fit-fp8kv.txt"
      ]
     }
    ],
@@ -1286,7 +1286,7 @@
    "decision": "upstream",
    "reason": "Однострочная дельта upstream; форк-строка была старой копией без нового аргумента.",
    "evidence": [
-    "evidence/anchors/inkling-fit-fp8kv.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/inkling-fit-fp8kv.txt"
    ],
    "commitRef": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0"
   },
@@ -1329,7 +1329,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/check-yml-removed.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/check-yml-removed.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Fork-коммит 11cbea3a8 удалил унаследованные CI workflow.",
@@ -1365,7 +1365,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/check-yml-removed.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/check-yml-removed.txt"
      ]
     }
    ],
@@ -1467,7 +1467,7 @@
    "decision": "ours",
    "reason": "Удаление осознано (11cbea3a8); upstream-шардинг к форку неприменим.",
    "evidence": [
-    "evidence/anchors/check-yml-removed.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/check-yml-removed.txt"
    ],
    "commitRef": "11cbea3a8"
   },
@@ -1510,7 +1510,7 @@
     "notes": "Якоря сняты read-only на ours/upstream; candidate проверяется сборкой."
    },
    "anchorEvidence": [
-    "evidence/anchors/qwen35-upstream-rename.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/qwen35-upstream-rename.txt"
    ],
    "upstreamStatus": "full",
    "oursAlgorithm": "Fork вызывает strata::ggml_type_name в q36ref.",
@@ -1546,7 +1546,7 @@
      "candidate": "unknown",
      "changed": false,
      "evidence": [
-      "evidence/anchors/qwen35-upstream-rename.txt"
+      "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/qwen35-upstream-rename.txt"
      ]
     }
    ],
@@ -1646,7 +1646,7 @@
    "decision": "upstream",
    "reason": "Fork qwen35 содержит 8 наших файлов; upstream добавил только rename в q36ref.cu (2bf99cd02). Проверки: остальные файлы qwen35 candidate == ours, q36ref.cu candidate == upstream.",
    "evidence": [
-    "evidence/anchors/qwen35-upstream-rename.txt"
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/anchors/qwen35-upstream-rename.txt"
    ],
    "commitRef": "2bf99cd02"
   }
