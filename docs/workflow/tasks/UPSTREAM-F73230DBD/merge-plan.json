@@ -737,14 +737,14 @@
   },
   {
    "id": "iq-kernels-pascal",
-   "oursAnchor": "cc_major_of(major) == 7",
+   "oursAnchor": "volta && strata::cc_of(major, minor) == 70",
    "upstreamAnchor": "pascal && major == 6 && minor == 1",
    "anchorLocations": {
     "ours": {
      "ref": "5cf895ea93090869262658fada95486d72ddad2f",
      "path": "engine/src/kernels/cuda/iq_kernels.cu",
      "line": 6676,
-     "symbol": "cc_major_of(major) == 7"
+     "symbol": "volta && strata::cc_of(major, minor) == 70"
     },
     "upstream": {
      "ref": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
@@ -761,7 +761,7 @@
      "grep",
      "-n",
      "-F",
-     "cc_major_of(major) == 7",
+     "volta && strata::cc_of(major, minor) == 70",
      "5cf895ea93090869262658fada95486d72ddad2f",
      "--",
      "engine/src/kernels/cuda/iq_kernels.cu"
@@ -890,7 +890,7 @@
      "Взять upstream-структуру per[dev] (4 поля); наше sm_70-условие входит в терминал volta."
     ],
     "ours": [
-     "cc_major_of(major) == 7"
+     "volta && strata::cc_of(major, minor) == 70"
     ],
     "upstream": [
      "pascal && major == 6 && minor == 1"
