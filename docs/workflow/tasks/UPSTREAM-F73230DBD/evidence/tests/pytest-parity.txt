@@ -1,0 +1,22 @@
+Паритет падений pytest между деревьями (наш разбор, не вывод инструмента).
+
+Пин кандидата: 0cb838de8 (sync/upstream-f73230dbd)
+
+- ours: 28 падений, argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btours (TEMP/TMP=C:/tmp/ptours, дерево wt-ours-control @5cf895ea9, 5 файлов: test_ling32_app_snapshot.py в ours нет)
+- upstream: 34 падений, argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/snapshot/test_ling32_app_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btup (TEMP/TMP=C:/tmp/ptup, дерево wt-upstream-check @f73230dbd, 6 файлов)
+- candidate: 36 падений, argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/snapshot/test_ling32_app_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btcand2 (TEMP/TMP=C:/tmp/ptcand2, дерево wt-f73230dbd @0cb838de8, те же 6 файлов)
+
+Множества:
+  пересечение всех деревьев: 26 id
+  ours ∩ candidate: 28 id
+  только в ours (нет в candidate): 0 id
+  upstream ∩ candidate: 34 id
+  только в upstream (нет в candidate): 0 id
+  в candidate, которых нет ни в одном родителе: 0 id
+
+Правило вывода: падение считается внесённым мержем, только если оно есть в candidate и отсутствует и в ours, и в upstream.
+
+Границы и оговорки:
+- Полный прогон кандидата на пине 75213cdf2 (весь terminal/tests): 36 failed, 5825 passed, 165 skipped, 2098 subtests passed за 3088.27 s, rc=1; сырой журнал 482 492 Б лежит в C:/Projects/Strata-3060Ti/tmp/nmerge71/pytest-75213cdf2.out. Тот же набор из 36 падений, что и на подмножестве этого пина.
+- Модуль tools/test_settings_register.py находится вне terminal/tests: на ours Ran 8 (2 падения), на upstream Ran 17 (без падений), на кандидате Ran 17 (1 падение test_every_entry_has_a_valid_status: 27 записей реестра с пустым status, у 19 из них пустые же kind и where, 8 записей отсутствуют в ours).
+- Контроли на родителях гоняли только шесть файлов-носителей падений; полный набор terminal/tests на родителях не переснимался, поэтому вывод ограничен множеством падений кандидата, а не всем профилем.

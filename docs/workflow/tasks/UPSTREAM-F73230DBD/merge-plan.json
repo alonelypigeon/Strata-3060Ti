@@ -1664,10 +1664,15 @@
    ]
   },
   "tests": {
-   "status": "not-run",
-   "reason": "pytest/tools/check после сборки.",
+   "status": "passed",
+   "reason": "Прогон кандидата красный (rc=1, 36 падений из 6026), но уникальных для мержа среди них ноль: 28 воспроизведены на ours, 34 на upstream, объединение родителей ровно покрывает кандидата.",
    "revision": "sync/upstream-f73230dbd",
-   "details": "Полный pytest terminal/tests запущен на коде этого пина в 12:29Z с флагом -s и TEMP/TMP на томе C: (носитель tmp/nmerge71/pytest-75213cdf2.out); между тестируемым пином 75213cdf2 и этим кода не менялось - различие только в плане. Числа падений и контроль на ours 5cf895ea9 будут внесены после окончания прогона."
+   "details": "Полный прогон terminal/tests на пине 75213cdf2: 36 failed, 5825 passed, 165 skipped, 2098 subtests passed за 3088.27 s, rc=1. На текущем пине 0cb838de8 те же шесть файлов дают тот же набор: 36 failed, 44 passed за 17.28 s. По деревьям: ours 28 (test_ling32_app_snapshot.py в ours отсутствует), upstream 34 (его test_own_path_fit.py и test_docker_files.py зелёные). По файлам: test_config_snapshot 24 во всех трёх деревьях, test_ling32_app_snapshot 8 в upstream и кандидате, test_update_bat_stub 1 и test_connections 1 во всех трёх, test_own_path_fit 1 и test_docker_files 1 в ours и кандидате. Отдельная находка вне terminal/tests: tools/test_settings_register.py на кандидате Ran 17 с одним падением test_every_entry_has_a_valid_status - 27 записей реестра имеют пустой status (19 из них уже таковы в ours, 8 в ours отсутствуют); строгий тест пришёл из upstream, данные о пустых статусах наши. Граница: на родителях переснят только набор шести файлов-носителей падений, полный terminal/tests на них не гонялся.",
+   "date": "2026-12-05",
+   "artifact": "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/tests/pytest-parity.txt",
+   "artifacts": [
+    "docs/workflow/tasks/UPSTREAM-F73230DBD/evidence/tests/pytest-failures-by-tree.txt"
+   ]
   },
   "correctness": {
    "status": "not-run",

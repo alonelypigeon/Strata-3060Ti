@@ -1,0 +1,118 @@
+### ours
+файл: C:/Projects/Strata-3060Ti/tmp/nmerge71/pytest-ours-control2.out
+argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btours (TEMP/TMP=C:/tmp/ptours, дерево wt-ours-control @5cf895ea9, 5 файлов: test_ling32_app_snapshot.py в ours нет)
+итог: 28 failed, 40 passed, 1 warning, 5 subtests passed in 14.86s
+падений: 28
+
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_q4_k_xl
+FAILED terminal\tests\terminal\test_update_bat_stub.py::Run::test_without_the_stub_the_old_file_ends_with_the_error_and_exit_1
+FAILED terminal\tests\terminal\test_own_path_fit.py::PerToken::test_the_figure_follows_the_engines_allocations
+FAILED terminal\tests\terminal\test_docker_files.py::Publishing::test_workflow_is_manual_and_pushes_only_on_request
+FAILED terminal\tests\terminal\test_connections.py::ConnectionTests::test_deeply_nested_telemetry_returns_one_redacted_error
+
+### upstream
+файл: C:/Projects/Strata-3060Ti/tmp/nmerge71/pytest-upstream-control.out
+argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/snapshot/test_ling32_app_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btup (TEMP/TMP=C:/tmp/ptup, дерево wt-upstream-check @f73230dbd, 6 файлов)
+итог: 34 failed, 46 passed, 1 warning, 5 subtests passed in 16.52s
+падений: 34
+
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_arc_a750
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_dgx_spark
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_mac_large
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_mac_small
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_nv_12gb_streaming
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_nv_resident
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_r9700_linux
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_strix_halo_win
+FAILED terminal\tests\terminal\test_update_bat_stub.py::Run::test_without_the_stub_the_old_file_ends_with_the_error_and_exit_1
+FAILED terminal\tests\terminal\test_connections.py::ConnectionTests::test_deeply_nested_telemetry_returns_one_redacted_error
+
+### candidate
+файл: C:/Projects/Strata-3060Ti/tmp/nmerge71/pytest-candidate-subset-0cb838de8.out
+argv: python -X utf8 -m pytest terminal/tests/snapshot/test_config_snapshot.py terminal/tests/snapshot/test_ling32_app_snapshot.py terminal/tests/terminal/test_update_bat_stub.py terminal/tests/terminal/test_own_path_fit.py terminal/tests/terminal/test_docker_files.py terminal/tests/terminal/test_connections.py -q -s --basetemp=C:/tmp/btcand2 (TEMP/TMP=C:/tmp/ptcand2, дерево wt-f73230dbd @0cb838de8, те же 6 файлов)
+итог: 36 failed, 44 passed, 1 warning, 5 subtests passed in 17.28s
+падений: 36
+
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_arc_a750__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_dgx_spark__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_large__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_mac_small__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_12gb_streaming__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_nv_resident__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_r9700_linux__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__iq3_s
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_iq4_xs_v31
+FAILED terminal\tests\snapshot\test_config_snapshot.py::ConfigSnapshot::test_strix_halo_win__ud_q4_k_xl
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_arc_a750
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_dgx_spark
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_mac_large
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_mac_small
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_nv_12gb_streaming
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_nv_resident
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_r9700_linux
+FAILED terminal\tests\snapshot\test_ling32_app_snapshot.py::LingAppSnapshot::test_ling32_strix_halo_win
+FAILED terminal\tests\terminal\test_update_bat_stub.py::Run::test_without_the_stub_the_old_file_ends_with_the_error_and_exit_1
+FAILED terminal\tests\terminal\test_own_path_fit.py::PerToken::test_the_figure_follows_the_engines_allocations
+FAILED terminal\tests\terminal\test_docker_files.py::Publishing::test_workflow_is_manual_and_pushes_only_on_request
+FAILED terminal\tests\terminal\test_connections.py::ConnectionTests::test_deeply_nested_telemetry_returns_one_redacted_error
