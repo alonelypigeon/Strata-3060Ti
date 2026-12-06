@@ -254,6 +254,7 @@ from serve.server_parts.engines import (  # noqa: F401  (moved unchanged, file s
     vision_start_error,
 )
 from serve.server_parts.draft_conf_learn import chosen_conf as _df2_chosen_conf  # K2: "draft_conf": "auto"
+from serve.server_parts.kv_auto import choose_kv as _k7_choose_kv  # K7: "kv": "auto"
 from serve.server_parts.http_api import (  # noqa: F401  (moved unchanged, file split)
     BadBody,
     CARD_PENALTIES,
@@ -4126,6 +4127,7 @@ def engine_args(cfg: dict, exe: str | None = None, *, announce: bool = True) -> 
             print("[strata] This engine does not support spreading prompt cache checkpoints, so it uses its usual checkpoint policy.", flush=True)
     args = conversation_cache_min_tokens_args(args, exe or cfg.get("exe"))
     args = conversation_cache_budget_args(args, exe or cfg.get("exe"), announce)
+    args = _k7_choose_kv(cfg, args)   # K7: "kv": "auto"
     args = draft_conf_learn_args(cfg, args)   # K2: "draft_conf": "auto"
     return draft_costs_args(cfg, learned_profile_args(cfg, args), exe or cfg.get("exe"))
 
