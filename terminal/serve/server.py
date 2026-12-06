@@ -160,7 +160,6 @@ from serve.server_parts.end_tokens import (  # noqa: F401  (moved unchanged, fil
     end_token_ids,
 )
 from serve.server_parts.engines import (  # noqa: F401  (moved unchanged, file split)
-from serve.server_parts.draft_conf_learn import chosen_conf as _df2_chosen_conf  # K2: "draft_conf": "auto"
 
     ByteTokenizer,
     ClientGone,
@@ -254,6 +253,7 @@ from serve.server_parts.draft_conf_learn import chosen_conf as _df2_chosen_conf 
     vision_log_tail,
     vision_start_error,
 )
+from serve.server_parts.draft_conf_learn import chosen_conf as _df2_chosen_conf  # K2: "draft_conf": "auto"
 from serve.server_parts.http_api import (  # noqa: F401  (moved unchanged, file split)
     BadBody,
     CARD_PENALTIES,
