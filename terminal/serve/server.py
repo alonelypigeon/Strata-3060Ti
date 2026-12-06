@@ -160,6 +160,8 @@ from serve.server_parts.end_tokens import (  # noqa: F401  (moved unchanged, fil
     end_token_ids,
 )
 from serve.server_parts.engines import (  # noqa: F401  (moved unchanged, file split)
+from serve.server_parts.draft_conf_learn import chosen_conf as _df2_chosen_conf  # K2: "draft_conf": "auto"
+
     ByteTokenizer,
     ClientGone,
     DRAFT_COSTS_DEFAULT_PLATFORMS,
@@ -4124,6 +4126,7 @@ def engine_args(cfg: dict, exe: str | None = None, *, announce: bool = True) -> 
             print("[strata] This engine does not support spreading prompt cache checkpoints, so it uses its usual checkpoint policy.", flush=True)
     args = conversation_cache_min_tokens_args(args, exe or cfg.get("exe"))
     args = conversation_cache_budget_args(args, exe or cfg.get("exe"), announce)
+    args = draft_conf_learn_args(cfg, args)   # K2: "draft_conf": "auto"
     return draft_costs_args(cfg, learned_profile_args(cfg, args), exe or cfg.get("exe"))
 
 
@@ -4159,6 +4162,28 @@ def conversation_cache_budget_args(args: list[str], exe: str | None, announce: b
 
 
 DRAFT_COSTS_DEFAULT = draft_costs_default()    # "draft_costs": true / false in a config overrides it
+
+
+def draft_conf_learn_args(cfg: dict, args: list[str]) -> list[str]:
+    """K2 (opt-in "draft_conf": "auto"): the DFlash2 confidence from the measured accept of past runs
+    (server_parts/draft_conf_learn.py).  No learned value or a hand-written --draft-conf: the args stand."""
+    conf = _df2_chosen_conf(cfg)
+    if conf is None:
+        return args
+    out: list[str] = []
+    i, done = 0, False
+    while i < len(args):
+        if args[i] == "--draft-conf" and i + 1 < len(args):
+            out += ["--draft-conf", str(conf)]
+            i += 2
+            done = True
+            continue
+        out.append(args[i])
+        i += 1
+    if not done:
+        out += ["--draft-conf", str(conf)]
+    print("[strata] K2: draft confidence from the measured accept: %s" % conf, flush=True)
+    return out
 
 
 def draft_costs_args(cfg: dict, args: list[str], exe: str | None = None) -> list[str]:
