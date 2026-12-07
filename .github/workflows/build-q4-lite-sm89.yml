@@ -1,0 +1,86 @@
+name: Build Qwen4 (q4_lite) DFlash2 sm_89
+
+on:
+  push:
+    branches:
+      - feat/df2-port-qwen4
+    paths:
+      - '.github/workflows/build-q4-lite-sm89.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VERSION: '13.3.1'
+
+jobs:
+  build-q4-lite-sm89:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: strata
+
+      - name: Cache CUDA redist archives
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}\cuda-dl
+          key: cuda-dl-${{ env.CUDA_VERSION }}-strata
+
+      - name: Install CUDA 13.3.1 redist toolchain
+        shell: pwsh
+        run: |
+          $ci = Join-Path $env:GITHUB_WORKSPACE 'strata\tools\packaging\kit\ci'
+          & pwsh -NoProfile -NonInteractive -File "$ci\install_cuda_redist.ps1" `
+              -Root (Join-Path $env:RUNNER_TEMP 'cuda') `
+              -CacheDir (Join-Path $env:RUNNER_TEMP 'cuda-dl') `
+              -CudaVersion $env:CUDA_VERSION
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Configure and build strata (q4_lite, sm_89)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -property installationPath
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          Write-Host "VS=$vs"
+          cmd /c "`"$vcvars`" >nul 2>&1 && set" | ForEach-Object {
+              if ($_ -match '^([^=]+)=(.*)$') {
+                  [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process')
+              }
+          }
+          $cuda = (Join-Path $env:RUNNER_TEMP 'cuda') -replace '\\', '/'
+          $src = Join-Path $env:GITHUB_WORKSPACE 'strata\engine'
+          $bd = Join-Path $env:GITHUB_WORKSPACE 'strata\engine\build-q4-sm89'
+          & cmake -G Ninja -S $src -B $bd `
+              -DCMAKE_BUILD_TYPE=Release `
+              -DSTRATA_ENABLE_CUDA=ON `
+              -DSTRATA_GEOMETRY=q4_lite `
+              -DSTRATA_NATIVE_EXPERTS=ON `
+              -DSTRATA_PORTABLE=ON `
+              -DSTRATA_BUILD_TESTS=OFF `
+              -DSTRATA_KEEP_SYMBOLS=OFF `
+              "-DCMAKE_CUDA_ARCHITECTURES=89-real" `
+              "-DCMAKE_CUDA_COMPILER=$cuda/bin/nvcc.exe" `
+              "-DCUDAToolkit_ROOT=$cuda"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & cmake --build $bd --target strata -j 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Join-Path $bd 'strata.exe'
+          Copy-Item -Force (Join-Path $env:RUNNER_TEMP 'cuda\bin\cublas64_13.dll') $bd
+          Copy-Item -Force (Join-Path $env:RUNNER_TEMP 'cuda\bin\cublasLt64_13.dll') $bd
+          $geo = (& $exe --geometry).Trim()
+          Write-Host "GEOMETRY=$geo"
+          if ($geo -ne 'q4_lite') { throw "Unexpected geometry: $geo" }
+
+      - name: Upload strata-q4-lite-df2-sm89
+        uses: actions/upload-artifact@v4
+        with:
+          name: strata-q4-lite-df2-sm89-${{ github.sha }}
+          path: |
+            strata\engine\build-q4-sm89\strata.exe
+          retention-days: 14
+          if-no-files-found: error
