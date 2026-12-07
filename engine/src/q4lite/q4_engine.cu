@@ -8,6 +8,7 @@
 #include "q4_hc.hpp"
 #include "q4_moe.hpp"
 #include "q4_router.hpp"
+#include "strata/core/ple_vram_cache.hpp"
 #include "q4_spec.hpp"
 #include "ling32_kernels.hpp"
 #include "strata/kernels/ngram.hpp"
@@ -86,6 +87,7 @@ struct Q4Engine::Impl {
     bool loop_bypass = false;            // set_loop_bypass: the stock single pass
     float *loop_anchor = nullptr, *loop_mprev = nullptr;   // [max_tokens, hc*D]: the core's input state, the previous pass's exit state
     strata::kernels::PleTable* ple = nullptr;
+    strata::core::PleVramCache ple_vram;   // U5: the decoded PLE rows' VRAM hot cache (STRATA_PLE_VRAM_MIB)
     PleHash hash;
     int32_t ple_ctx[2];
     std::vector<int32_t> ids_hist;     // all tokens fed so far (PLE needs only the last two; kept for debugging)
@@ -226,6 +228,15 @@ bool Q4Engine::init(GpuModel& model, const EngineOptions& o, strata::kernels::Pl
     Impl& I = *p_;
     I.V = c.V;
     I.ple = ple;
+    {
+        const char* vm = std::getenv("STRATA_PLE_VRAM_MIB");
+        const size_t mib = vm != nullptr ? (size_t) std::max(0, std::atoi(vm)) : 0;
+        std::string ve;
+        if (mib > 0 && ple != nullptr &&
+            !I.ple_vram.init(0, mib, strata::ngram::PLE_N_HEADS, (int) c.ple_dim, ve))
+            std::fprintf(stderr, "strata ple-vram: %s (cache off)
+", ve.c_str());
+    }
     if (!cu_ok(cudaStreamCreateWithFlags(&I.s, cudaStreamNonBlocking), "stream", err)) return false;
     if (!cu_ok(cudaStreamCreateWithFlags(&I.s2, cudaStreamNonBlocking), "stream 2", err) || !cu_ok(cudaEventCreateWithFlags(&I.ev_fork, cudaEventDisableTiming), "event", err) ||
         !cu_ok(cudaEventCreateWithFlags(&I.ev_join, cudaEventDisableTiming), "event", err))
@@ -600,8 +611,33 @@ bool Q4Engine::forward(const int* ids, int N, int n_logits, std::vector<float>* 
     };
     // PLE: host hash + SSD gather + upload (eager), then kernels
     auto e_ple_gather = [&](bool& ok) {
+        if (I.ple_vram.enabled()) {   // U5: hits copy inside VRAM, misses go through one gather; ple_emb is filled here
+            if (I.seg) {
+                const size_t stride = static_cast<size_t>(c.ngram_heads) * (c.ngram - 1);
+                for (size_t j = 0; j < I.sg_slot.size(); ++j) {
+                    const int k = I.sg_slot[j];
+                    const int32_t* cx = k == I.cur ? I.ple_ctx : I.slots[k].ctx;
+                    I.hash.rows(ids + I.sg_row0[j], I.sg_n[j], cx, I.ple_rows.data() + static_cast<size_t>(I.sg_row0[j]) * stride);
+                }
+            } else if (I.batch) {
+                const size_t stride = static_cast<size_t>(c.ngram_heads) * (c.ngram - 1);
+                for (int i = 0; i < N; ++i) {
+                    const int k = I.bslot[i];
+                    const int32_t* cx = k == I.cur ? I.ple_ctx : I.slots[k].ctx;
+                    I.hash.rows(ids + i, 1, cx, I.ple_rows.data() + i * stride);
+                }
+            } else {
+                I.hash.rows(ids, N, I.ple_ctx, I.ple_rows.data());
+            }
+            I.pre_valid = false;
+            if (!I.ple_vram.resolve(I.ple_rows.data(), (size_t) N, I.ple_emb, s,
+                    [&](const uint32_t* mk, size_t n, float* ho, std::string& e) { return I.ple->gather_batch(mk, n, ho, e); }, err)) {
+                ok = false;
+                return;
+            }
+            return;
+        }
         if (I.pre_valid && static_cast<int>(I.pre_ids.size()) == N && std::equal(I.pre_ids.begin(), I.pre_ids.end(), ids) && I.pre_ctx[0] == I.ple_ctx[0] && I.pre_ctx[1] == I.ple_ctx[1]) {
-            I.ple_host.swap(I.pre_host);   // gathered during the previous chunk
         } else {
             if (I.seg) {   // consecutive tokens of several sequences: each segment hashes with the context of its slot
                 const size_t stride = static_cast<size_t>(c.ngram_heads) * (c.ngram - 1);

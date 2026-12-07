@@ -25,18 +25,19 @@ public:
     PleVramCache(const PleVramCache&) = delete;
     PleVramCache& operator=(const PleVramCache&) = delete;
 
-    /// budget_mib: 0 disables (init returns true and enabled() stays false).  row_floats: one decoded row's floats.
-    /// The cache allocates its slab on `device` now; a failed allocation leaves it disabled with `err` set.
-    bool init(int device, size_t budget_mib, int row_floats, std::string& err);
+    /// budget_mib: 0 disables (init returns true and enabled() stays false).  A unit is one token's PLE block:
+    /// `key_len` row ids and `row_floats` decoded floats.  The slab is allocated on `device` now; a failed
+    /// allocation leaves the cache disabled with `err` set.
+    bool init(int device, size_t budget_mib, int key_len, int row_floats, std::string& err);
     bool enabled() const;
     void close();
 
-    /// Fill `out_dev` (count * row_floats floats, device, contiguous) with the rows `ids[0..count)`.
-    /// fetch(miss_rows, n, host_out, err) provides the missing rows' decoded floats (host, n * row_floats each,
-    /// in miss order) - the caller's PleReader gather.  The copies are queued on `stream`; the caller synchronizes
+    /// Fill `out_dev` (units * row_floats floats, device, contiguous) with the units `keys[0..units * key_len)`.
+    /// fetch(miss_keys, n, host_out, err) provides the missing units' decoded floats (host, n * row_floats each,
+    /// in miss order) - the caller's PleTable gather.  The copies are queued on `stream`; the caller synchronizes
     /// as it already does for the upload.
-    bool resolve(const uint32_t* ids, size_t count, float* out_dev, cudaStream_t stream,
-                 const std::function<bool(const uint32_t* miss, size_t n, float* host_out, std::string& err)>& fetch,
+    bool resolve(const uint32_t* keys, size_t units, float* out_dev, cudaStream_t stream,
+                 const std::function<bool(const uint32_t* miss_keys, size_t n, float* host_out, std::string& err)>& fetch,
                  std::string& err);
 
     size_t hits() const;

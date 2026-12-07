@@ -111,7 +111,7 @@ add_library(q4lite_gpu STATIC
   # Qwen4
   q4_model.cu q4_glue.cu q4_gemv.cu q4_hc.cu q4_router.cu q4_moe.cu q4_loop.cu q4_engine.cu q4_mtp.cu q4_spec.cu q4_tier.cu
   # Q4-ELASTIC: the experts and the KV pools in virtual memory (core/vmm.hpp)
-  q4_elastic.cu q4_kv_elastic.cu ${engine_root}/src/core/vmm.cpp)
+  q4_elastic.cu q4_kv_elastic.cu ${engine_root}/src/core/ple_vram_cache.cu ${engine_root}/src/core/vmm.cpp)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/q4_mixers_fn.cu")
   # the token mixers: Flash-Next kernels at the q4_lite geometry + q4_gdn / q4_attn (q4_mixer_sources.cmake)
   include(${CMAKE_CURRENT_SOURCE_DIR}/q4_mixer_sources.cmake)

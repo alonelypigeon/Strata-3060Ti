@@ -15,57 +15,59 @@ struct PleVramCache::Impl {
     bool on = false;
     float* slab = nullptr;
     size_t cap = 0;          // slots
+    int key_len = 0;
     int row_floats = 0;
     size_t row_bytes = 0;
-    std::vector<uint32_t> slot_row;                    // slot -> row id or kEmpty
-    std::unordered_map<uint32_t, std::list<uint32_t>::iterator> pos;   // row -> its LRU node
-    std::list<uint32_t> lru;                           // front = MRU
+    std::unordered_map<uint64_t, std::list<uint64_t>::iterator> pos;   // key hash -> its LRU node
+    std::list<uint64_t> lru;                           // front = MRU
+    std::unordered_map<uint64_t, size_t> slot_of_key;  // key hash -> slot
     size_t hit = 0, miss = 0, used = 0;
 
-    static constexpr uint32_t kEmpty = 0xFFFFFFFFu;
+    static uint64_t hash_key(const uint32_t* k, int n) {
+        uint64_t h = 1469598103934665603ull;   // FNV-1a over the key's words
+        for (int i = 0; i < n; ++i) { h ^= k[i]; h *= 1099511628211ull; }
+        return h;
+    }
 
     float* slot_ptr(size_t slot) const { return slab + slot * (size_t) row_floats; }
 
-    void touch(uint32_t id) {
-        auto it = pos.find(id);
+    void touch(uint64_t key) {
+        auto it = pos.find(key);
         if (it == pos.end()) return;
         lru.splice(lru.begin(), lru, it->second);
     }
 
-    void insert(uint32_t id, const float* host_row, cudaStream_t s) {
+    void insert(uint64_t key, const float* host_unit, cudaStream_t s) {
         size_t slot;
         if (used < cap) {
             slot = used++;
-            slot_row[slot] = id;
         } else {
-            const uint32_t victim = lru.back();
+            const uint64_t victim = lru.back();
             lru.pop_back();
-            slot = slot_of_row[victim];
+            slot = slot_of_key[victim];
             pos.erase(victim);
-            slot_of_row.erase(victim);
-            slot_row[slot] = id;
+            slot_of_key.erase(victim);
         }
-        slot_of_row[id] = slot;
-        lru.push_front(id);
-        pos[id] = lru.begin();
-        if (cudaMemcpyAsync(slot_ptr(slot), host_row, row_bytes, cudaMemcpyHostToDevice, s) != cudaSuccess)
+        slot_of_key[key] = slot;
+        lru.push_front(key);
+        pos[key] = lru.begin();
+        if (cudaMemcpyAsync(slot_ptr(slot), host_unit, row_bytes, cudaMemcpyHostToDevice, s) != cudaSuccess)
             std::fprintf(stderr, "ple-vram: slot upload failed: %s
 ", cudaGetErrorString(cudaGetLastError()));
     }
-
-    std::unordered_map<uint32_t, size_t> slot_of_row;   // row -> slot
 };
 
 PleVramCache::PleVramCache() : impl_(new Impl()) {}
 PleVramCache::~PleVramCache() { close(); delete impl_; impl_ = nullptr; }
 
-bool PleVramCache::init(int device, size_t budget_mib, int row_floats, std::string& err) {
+bool PleVramCache::init(int device, size_t budget_mib, int key_len, int row_floats, std::string& err) {
     close();
     Impl& I = *impl_;
     I.device = device;
+    I.key_len = key_len > 0 ? key_len : 0;
     I.row_floats = row_floats > 0 ? row_floats : 0;
     I.row_bytes = (size_t) I.row_floats * sizeof(float);
-    if (budget_mib == 0 || I.row_floats == 0) return true;   // off, not an error
+    if (budget_mib == 0 || I.row_floats == 0 || I.key_len == 0) return true;   // off, not an error
     if (I.row_bytes == 0) { err = "ple-vram: empty row"; return false; }
     I.cap = budget_mib * 1024ull * 1024ull / I.row_bytes;
     if (I.cap < 16) { err = "ple-vram: the budget holds less than 16 rows"; return false; }
@@ -77,7 +79,6 @@ bool PleVramCache::init(int device, size_t budget_mib, int row_floats, std::stri
         I.cap = 0;
         return false;
     }
-    I.slot_row.assign(I.cap, Impl::kEmpty);
     I.on = true;
     return true;
 }
@@ -96,8 +97,7 @@ void PleVramCache::close() {
     I.hit = I.miss = 0;
     I.lru.clear();
     I.pos.clear();
-    I.slot_of_row.clear();
-    I.slot_row.clear();
+    I.slot_of_key.clear();
 }
 
 size_t PleVramCache::hits() const { return impl_->hit; }
@@ -105,49 +105,52 @@ size_t PleVramCache::misses() const { return impl_->miss; }
 size_t PleVramCache::rows() const { return impl_->used; }
 size_t PleVramCache::capacity() const { return impl_->cap; }
 
-bool PleVramCache::resolve(const uint32_t* ids, size_t count, float* out_dev, cudaStream_t stream,
-                           const std::function<bool(const uint32_t* miss, size_t n, float* host_out, std::string& err)>& fetch,
+bool PleVramCache::resolve(const uint32_t* keys, size_t units, float* out_dev, cudaStream_t stream,
+                           const std::function<bool(const uint32_t* miss_keys, size_t n, float* host_out, std::string& err)>& fetch,
                            std::string& err) {
     Impl& I = *impl_;
     if (!I.on) { err = "ple-vram: resolve on a disabled cache"; return false; }
-    std::vector<uint32_t> miss_ids;
-    std::unordered_map<uint32_t, size_t> miss_off;   // unique row -> index in the fetched block
-    for (size_t i = 0; i < count; ++i) {
-        const uint32_t id = ids[i];
-        if (I.pos.find(id) == I.pos.end() && miss_off.find(id) == miss_off.end()) {
-            miss_off[id] = miss_ids.size();
-            miss_ids.push_back(id);
+    std::vector<uint64_t> hashes(units);
+    std::vector<uint32_t> miss_keys;          // key words of the unique misses, in fetch order
+    std::unordered_map<uint64_t, size_t> miss_at;   // hash -> unit index in the fetched block
+    for (size_t u = 0; u < units; ++u) {
+        const uint64_t h = Impl::hash_key(keys + u * (size_t) I.key_len, I.key_len);
+        hashes[u] = h;
+        if (I.pos.find(h) == I.pos.end() && miss_at.find(h) == miss_at.end()) {
+            miss_at[h] = miss_at.size();
+            for (int k = 0; k < I.key_len; ++k) miss_keys.push_back(keys[u * (size_t) I.key_len + (size_t) k]);
         }
     }
     std::vector<float> fetched;
-    if (!miss_ids.empty()) {
-        fetched.resize(miss_ids.size() * (size_t) I.row_floats);
-        if (!fetch(miss_ids.data(), miss_ids.size(), fetched.data(), err)) return false;
-        I.miss += miss_ids.size();
+    if (!miss_keys.empty()) {
+        fetched.resize(miss_at.size() * (size_t) I.row_floats);
+        if (!fetch(miss_keys.data(), miss_at.size(), fetched.data(), err)) return false;
+        I.miss += miss_at.size();
     }
-    for (size_t i = 0; i < count; ++i) {
-        const uint32_t id = ids[i];
-        auto it = I.pos.find(id);
+    const size_t rb = I.row_bytes;
+    for (size_t u = 0; u < units; ++u) {
+        float* dst = out_dev + u * (size_t) I.row_floats;
+        auto it = I.pos.find(hashes[u]);
         if (it != I.pos.end()) {
-            const size_t slot = I.slot_of_row.at(id);
-            if (cudaMemcpyAsync(out_dev + i * (size_t) I.row_floats, I.slot_ptr(slot), I.row_bytes,
-                                cudaMemcpyDeviceToDevice, stream) != cudaSuccess) {
+            const size_t slot = I.slot_of_key.at(hashes[u]);
+            if (cudaMemcpyAsync(dst, I.slot_ptr(slot), rb, cudaMemcpyDeviceToDevice, stream) != cudaSuccess) {
                 err = std::string("ple-vram: hit copy: ") + cudaGetErrorString(cudaGetLastError());
                 return false;
             }
-            I.touch(id);
+            I.touch(hashes[u]);
             ++I.hit;
         } else {
-            const float* host_row = fetched.data() + miss_off.at(id) * (size_t) I.row_floats;
-            if (cudaMemcpyAsync(out_dev + i * (size_t) I.row_floats, host_row, I.row_bytes,
-                                cudaMemcpyHostToDevice, stream) != cudaSuccess) {
+            const float* host_unit = fetched.data() + miss_at.at(hashes[u]) * (size_t) I.row_floats;
+            if (cudaMemcpyAsync(dst, host_unit, rb, cudaMemcpyHostToDevice, stream) != cudaSuccess) {
                 err = std::string("ple-vram: miss upload: ") + cudaGetErrorString(cudaGetLastError());
                 return false;
             }
         }
     }
-    for (size_t m = 0; m < miss_ids.size(); ++m)
-        I.insert(miss_ids[m], fetched.data() + m * (size_t) I.row_floats, stream);
+    for (const auto& kv : miss_at) {
+        const float* host_unit = fetched.data() + kv.second * (size_t) I.row_floats;
+        I.insert(kv.first, host_unit, stream);
+    }
     return true;
 }
 
